@@ -172,10 +172,10 @@ def infl_table():
     lines = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
              r"\caption{Asymptotic variance of the Exp-Erlang MLE $\hat\xi$, relative to $\xi^2$ "
              r"(the asymptotic variance of the Hill estimator under an exact Pareto tail), "
-             r"as a function of the Erlang weight $p$.}", r"\label{tab:infl}",
+             r"as a function of the Erlang weight $\omega$.}", r"\label{tab:infl}",
              r"\begin{tabular}{l" + "r" * len(ps) + "}", r"\toprule",
-             r"$p$ & " + " & ".join(f"{p:.2f}" for p in ps) + r" \\", r"\midrule",
-             r"$\sigma^2_\xi(p)/\xi^2$ & " + " & ".join(f"{v:.2f}" for v in vals) + r" \\",
+             r"$\omega$ & " + " & ".join(f"{p:.2f}" for p in ps) + r" \\", r"\midrule",
+             r"$\sigma^2_\xi(\omega)/\xi^2$ & " + " & ".join(f"{v:.2f}" for v in vals) + r" \\",
              r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     open(os.path.join(OUT, "tab_infl.tex"), "w").write("\n".join(lines) + "\n")
 
@@ -197,7 +197,7 @@ def cov_table():
              r"\caption{Empirical coverage (mean width) of nominal 95\% intervals for $\xi=0.5$, "
              r"$n=2000$, $R=500$.}", r"\label{tab:cov}",
              r"\begin{tabular}{lrlllr}", r"\toprule",
-             r"DGP & $k$ & Wald, Exp-Erlang & Profile, Exp-Erlang & Hill & $\Pr(\hat p<0.01)$ \\", r"\midrule"]
+             r"DGP & $k$ & Wald, Exp-Erlang & Profile, Exp-Erlang & Hill & $\Pr(\hat\omega<0.01)$ \\", r"\midrule"]
     last = None
     for d, k, cW, wW, cP, wP, cH, wH, pb in rows:
         if last is not None and d != last:
@@ -209,8 +209,8 @@ def cov_table():
         last = d
     lines += [r"\bottomrule", r"\end{tabular}", r"\par\smallskip",
               r"\parbox{\linewidth}{\footnotesize Wald intervals whose width exceeds 10, or whose estimated "
-              r"information is numerically singular (near $\hat p=0$), are treated as uninformative: width 10, "
-              r"counted as covering. Last column: proportion of fits with $\hat p<0.01$.}",
+              r"information is numerically singular (near $\hat\omega=0$), are treated as uninformative: width 10, "
+              r"counted as covering. Last column: proportion of fits with $\hat\omega<0.01$.}",
               r"\end{table}"]
     open(os.path.join(OUT, "tab_cov.tex"), "w").write("\n".join(lines) + "\n")
 
@@ -235,7 +235,7 @@ def danish_tables():
              r" & & \multicolumn{4}{c}{$\hat\xi$} & \multicolumn{3}{c}{$\widehat{\mathrm{VaR}}_{0.995}$} "
              r"& \multicolumn{3}{c}{$\widehat{\mathrm{VaR}}_{0.999}$} \\",
              r"\cmidrule(lr){3-6} \cmidrule(lr){7-9} \cmidrule(lr){10-12}",
-             r"$k$ & $u$ & Hill & GPD & Exp-Erlang (95\% profile CI) & $\hat p$ & Hill & GPD & Exp-Erlang "
+             r"$k$ & $u$ & Hill & GPD & Exp-Erlang (95\% profile CI) & $\hat\omega$ & Hill & GPD & Exp-Erlang "
              r"& Hill & GPD & Exp-Erlang \\", r"\midrule"]
     for _, r in sel.iterrows():
         lines.append(" & ".join([
@@ -245,7 +245,7 @@ def danish_tables():
             f"{r.var999_hill:.1f}", f"{r.var999_gpd:.1f}", f"{r.var999_ph2_EE:.1f}"]) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}", r"\par\smallskip",
               r"\parbox{\linewidth}{\footnotesize Empirical quantiles: 99.5\%: 34.8; 99.9\%: 131.6. "
-              r"$\hat p$ is the fitted Erlang weight of the Exp-Erlang model; $\hat p\approx 0$ means that "
+              r"$\hat\omega$ is the fitted Erlang weight of the Exp-Erlang model; $\hat\omega\approx 0$ means that "
               r"Exp-Erlang coincides with the Hill estimator.}", r"\end{table}"]
     open(os.path.join(OUT, "tab_danish.tex"), "w").write("\n".join(lines) + "\n")
 

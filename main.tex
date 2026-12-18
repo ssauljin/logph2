@@ -90,7 +90,7 @@ This paper answers both questions, and our conclusions are partly positive and p
 \begin{enumerate}
 \item We give an explicit characterisation of PH$_2$ with exact parameter ranges (Proposition~\ref{prop:ph2}). A PH$_2$ law is either a signed mixture of two exponentials, which we call the Exp-Exp sub-family, or a mixture of an exponential and an Erlang(2) law with the same rate, the Exp-Erlang sub-family; each has a Coxian representation, and Exp-Erlang is a boundary limit of Exp-Exp. For losses this means that the tail beyond the threshold is either a signed two-Pareto mixture or a Pareto--log-gamma mixture.
 \item We show that both log-tails are second-order regularly varying, with $\rho=-\tau$ for Exp-Exp and $\rho=0$ for Exp-Erlang, and we give the auxiliary functions in closed form (Theorem~\ref{thm:2rv}). Hence log-PH$_2$ tails cover every $\rho\le 0$. We derive the exact bias of the Hill functional under each case and contrast it with the threshold invariance of the PH$_2$ rate parameters (Proposition~\ref{prop:hill}).
-\item For the Exp-Erlang sub-model, a two-parameter generalisation of the Hill model, we derive the Fisher information in closed form via the exponential integral (Proposition~\ref{prop:fisher}). We show that it is singular at the Pareto boundary $p=0$, with $\det I=4p^2/\mu^2+O(p^3)$, so that the variance of the tail index estimator grows like $\xi^2/(4p^2)$ (Proposition~\ref{prop:singular}). This explains both the cost of the extra flexibility near an exact Pareto tail and the difficulty of identifying $\rho$, and it motivates profile-likelihood intervals.
+\item For the Exp-Erlang sub-model, a two-parameter generalisation of the Hill model, we derive the Fisher information in closed form via the exponential integral (Proposition~\ref{prop:fisher}). We show that it is singular at the Pareto boundary $\omega=0$, with $\det I=4\omega^2/\mu^2+O(\omega^3)$, so that the variance of the tail index estimator grows like $\xi^2/(4\omega^2)$ (Proposition~\ref{prop:singular}). This explains both the cost of the extra flexibility near an exact Pareto tail and the difficulty of identifying $\rho$, and it motivates profile-likelihood intervals.
 \item In a simulation study with seven tail models, two sample sizes and 500 replications, we compare Hill, GPD and several PH$_2$ variants over a wide range of thresholds (Section~\ref{sec:sim}). The Exp-Erlang sub-model gives the flattest error curves across thresholds and the smallest best-threshold error for most models, while the Hill estimator remains best for tails close to an exact Pareto. The Exp-Exp sub-family degrades accuracy when selected, and information criteria do not recover the second-order case.
 \item For actuarial use we give closed-form stop-loss transforms, mean excess functions, expected shortfall and excess-of-loss layer premiums under the Exp-Erlang tail, and profile-likelihood intervals for these quantities (Section~\ref{sec:risk}). Applied to the Danish fire losses, the Exp-Erlang fit gives the most threshold-stable expected shortfall and layer premiums of the three methods, and its intervals for expected shortfall are narrower than those of the GPD (Section~\ref{sec:data}). The fitted Erlang weight also gives a practical diagnostic for when the classical Pareto (Hill) tail is adequate.
 \end{enumerate}
@@ -125,9 +125,9 @@ Let $Y_{1:n}\le\dots\le Y_{n:n}$ be the order statistics of a sample of size $n$
 \begin{equation}\label{eq:hill}
 \hat\xi^{H}_k=\frac1k\sum_{j=1}^k E_j .
 \end{equation}
-If $\bF$ is exactly Pareto above $u$, the log-excesses are i.i.d.\ exponential with mean $\xi$, and \eqref{eq:hill} is the exponential MLE. For high quantiles we use the estimator of \citet{Weissman1978}, $\widehat{\VaR}_p=u\{n(1-p)/k\}^{-\hat\xi^H_k}$.
+If $\bF$ is exactly Pareto above $u$, the log-excesses are i.i.d.\ exponential with mean $\xi$, and \eqref{eq:hill} is the exponential MLE. For high quantiles we use the estimator of \citet{Weissman1978}, $\widehat{\VaR}_q=u\{n(1-q)/k\}^{-\hat\xi^H_k}$.
 
-The POT method fits the GPD with shape $\xi$ and scale $\sigma$ to the excesses $Y-u$ by maximum likelihood \citep{Smith1987,McNeil1997}, and estimates $\VaR_p$ by $u+\hat\sigma\hat\xi^{-1}[\{n(1-p)/k\}^{-\hat\xi}-1]$. Its approximation error above $u$ is governed by the same second-order function $A$ \citep{DeHaanFerreira2006}.
+The POT method fits the GPD with shape $\xi$ and scale $\sigma$ to the excesses $Y-u$ by maximum likelihood \citep{Smith1987,McNeil1997}, and estimates $\VaR_q$ by $u+\hat\sigma\hat\xi^{-1}[\{n(1-q)/k\}^{-\hat\xi}-1]$. Its approximation error above $u$ is governed by the same second-order function $A$ \citep{DeHaanFerreira2006}.
 
 \subsection{Phase-type and log phase-type distributions}
 
@@ -160,27 +160,27 @@ A random variable $X\ge 0$ with no atom at zero is $\PH_2$ distributed if and on
 \begin{equation}\label{eq:2E}
 S(x)=(1-w)e^{-\theta x}+w\,e^{-(\theta+\tau)x},\qquad f(x)=(1-w)\theta e^{-\theta x}+w(\theta+\tau)e^{-(\theta+\tau)x};
 \end{equation}
-\item[\normalfont(Exp-Erlang)] for some $\mu>0$ and $0\le p\le 1$,
+\item[\normalfont(Exp-Erlang)] for some $\mu>0$ and $0\le \omega\le 1$,
 \begin{equation}\label{eq:EE}
-S(x)=e^{-\mu x}(1+p\mu x),\qquad f(x)=(1-p)\mu e^{-\mu x}+p\,\mu^2xe^{-\mu x}.
+S(x)=e^{-\mu x}(1+\omega\mu x),\qquad f(x)=(1-\omega)\mu e^{-\mu x}+\omega\,\mu^2xe^{-\mu x}.
 \end{equation}
 \end{description}
 Case \textup{(Exp-Exp)} arises when $T$ has two distinct eigenvalues $-\theta$ and $-(\theta+\tau)$; case \textup{(Exp-Erlang)} arises when $T$ has a double eigenvalue $-\mu$. Conversely, every law in \eqref{eq:2E} is $\PH_2$ with the Coxian representation
 \begin{equation}\label{eq:cox2E}
-\beta=(1,0),\qquad T=\begin{pmatrix}-(\theta+\tau) & q(\theta+\tau)\\ 0 & -\theta\end{pmatrix},\qquad q=\frac{(1-w)\tau}{\theta+\tau}\in[0,1],
+\beta=(1,0),\qquad T=\begin{pmatrix}-(\theta+\tau) & \kappa(\theta+\tau)\\ 0 & -\theta\end{pmatrix},\qquad \kappa=\frac{(1-w)\tau}{\theta+\tau}\in[0,1],
 \end{equation}
-and every law in \eqref{eq:EE} is $\PH_2$ with $\beta=(1,0)$ and $T=\begin{pmatrix}-\mu & p\mu\\ 0&-\mu\end{pmatrix}$.
+and every law in \eqref{eq:EE} is $\PH_2$ with $\beta=(1,0)$ and $T=\begin{pmatrix}-\mu & \omega\mu\\ 0&-\mu\end{pmatrix}$.
 \end{proposition}
 
-The weight $w$ in \eqref{eq:2E} may be negative: for $-\theta/\tau\le w<0$ the density is hump-shaped (hypo-exponential), while for $0<w<1$ it is a genuine hyperexponential mixture. The tail rate is $\theta$ whenever $w<1$. In the (Exp-Erlang) case the tail rate is $\mu$, and $p=0$ gives the exponential law of the Hill model.
+The weight $w$ in \eqref{eq:2E} may be negative: for $-\theta/\tau\le w<0$ the density is hump-shaped (hypo-exponential), while for $0<w<1$ it is a genuine hyperexponential mixture. The tail rate is $\theta$ whenever $w<1$. In the (Exp-Erlang) case the tail rate is $\mu$, and $\omega=0$ gives the exponential law of the Hill model.
 
 \begin{remark}[Exp-Erlang as a boundary of Exp-Exp]\label{rem:limit}
-Put $w=-p\theta/\tau$ in \eqref{eq:2E}. Then $S(x)=e^{-\theta x}\{1+p\theta(1-e^{-\tau x})/\tau\}\to e^{-\theta x}(1+p\theta x)$ as $\tau\downarrow 0$, which is \eqref{eq:EE} with $\mu=\theta$. The constraint $w\ge-\theta/\tau$ becomes $p\le 1$. Thus the Exp-Erlang sub-family lies on the boundary $\tau=0$ of the Exp-Exp sub-family. Testing Exp-Erlang against Exp-Exp is therefore a boundary problem with a nuisance parameter, and standard likelihood-ratio or information-criterion calibrations do not apply \citep{SelfLiang1987}. We return to this in Section~\ref{sec:selection}.
+Put $w=-\omega\theta/\tau$ in \eqref{eq:2E}. Then $S(x)=e^{-\theta x}\{1+\omega\theta(1-e^{-\tau x})/\tau\}\to e^{-\theta x}(1+\omega\theta x)$ as $\tau\downarrow 0$, which is \eqref{eq:EE} with $\mu=\theta$. The constraint $w\ge-\theta/\tau$ becomes $\omega\le 1$. Thus the Exp-Erlang sub-family lies on the boundary $\tau=0$ of the Exp-Exp sub-family. Testing Exp-Erlang against Exp-Exp is therefore a boundary problem with a nuisance parameter, and standard likelihood-ratio or information-criterion calibrations do not apply \citep{SelfLiang1987}. We return to this in Section~\ref{sec:selection}.
 \end{remark}
 
 By the threshold stability \eqref{eq:excess}, each sub-family is closed under excess with the same rates, only the weight changing:
 \begin{equation}\label{eq:weights}
-w_d=\frac{w e^{-\tau d}}{1-w+we^{-\tau d}}\quad\text{(Exp-Exp)},\qquad p_d=\frac{p}{1+p\mu d}\quad\text{(Exp-Erlang)}.
+w_d=\frac{w e^{-\tau d}}{1-w+we^{-\tau d}}\quad\text{(Exp-Exp)},\qquad \omega_d=\frac{\omega}{1+\omega\mu d}\quad\text{(Exp-Erlang)}.
 \end{equation}
 
 Translating to losses gives the two possible log-PH$_2$ tails.
@@ -189,9 +189,9 @@ Translating to losses gives the two possible log-PH$_2$ tails.
 Suppose $\log(Y/u_0)\mid Y>u_0\sim\PH_2$. Then for $y\ge u_0$, the conditional tail $\bF_{u_0}(y)=\Pr(Y>y\mid Y>u_0)$ is either
 \begin{align}
 \bF_{u_0}(y)&=(1-w)\Big(\frac{y}{u_0}\Big)^{-\theta}+w\Big(\frac{y}{u_0}\Big)^{-(\theta+\tau)} &&\text{(signed two-Pareto mixture)},\label{eq:tail2E}\\
-\bF_{u_0}(y)&=\Big(\frac{y}{u_0}\Big)^{-\mu}\Big\{1+p\mu\log\frac{y}{u_0}\Big\} &&\text{(Pareto--log-gamma mixture)}.\label{eq:tailEE}
+\bF_{u_0}(y)&=\Big(\frac{y}{u_0}\Big)^{-\mu}\Big\{1+\omega\mu\log\frac{y}{u_0}\Big\} &&\text{(Pareto--log-gamma mixture)}.\label{eq:tailEE}
 \end{align}
-The law in \eqref{eq:tailEE} mixes, with weights $1-p$ and $p$, a Pareto law with index $\mu$ and a log-gamma law with shape $2$ and rate $\mu$, both supported on $[u_0,\infty)$.
+The law in \eqref{eq:tailEE} mixes, with weights $1-\omega$ and $\omega$, a Pareto law with index $\mu$ and a log-gamma law with shape $2$ and rate $\mu$, both supported on $[u_0,\infty)$.
 \end{corollary}
 
 \section{Second-order behaviour}\label{sec:2rv}
@@ -201,10 +201,10 @@ The two tails in Corollary~\ref{cor:tails} share the first-order index but diffe
 \begin{theorem}\label{thm:2rv}
 Let $\bF$ have a log-$\PH_2$ tail above $u_0$, and write $s=\log(t/u_0)$ for $t\ge u_0$.
 \begin{enumerate}
-\item[(a)] In case \textup{(Exp-Erlang)} with $0<p\le1$, $\bF\in 2RV_{-\mu,0}$ with
+\item[(a)] In case \textup{(Exp-Erlang)} with $0<\omega\le1$, $\bF\in 2RV_{-\mu,0}$ with
 \begin{equation}\label{eq:AEE}
 \begin{gathered}
-A(t)=\frac{p\mu}{1+p\mu s}\sim\frac{1}{\log t},\\
+A(t)=\frac{\omega\mu}{1+\omega\mu s}\sim\frac{1}{\log t},\\
 \frac{\bF(tx)}{\bF(t)}-x^{-\mu}=A(t)\,x^{-\mu}\log x\qquad\text{for all } t\ge u_0,\ x\ge1 .
 \end{gathered}
 \end{equation}
@@ -216,7 +216,7 @@ A(t)=\frac{-\tau w e^{-\tau s}}{1-w+we^{-\tau s}},\\
 \end{gathered}
 \end{equation}
 The sign of $A$ is that of $-w$, and $|A|\in RV_{-\tau}$.
-\item[(c)] If $p=0$ in \textup{(Exp-Erlang)} or $w=0$ in \textup{(Exp-Exp)}, the tail is exactly Pareto above $u_0$ and the left-hand side of \eqref{eq:2rv} vanishes identically.
+\item[(c)] If $\omega=0$ in \textup{(Exp-Erlang)} or $w=0$ in \textup{(Exp-Exp)}, the tail is exactly Pareto above $u_0$ and the left-hand side of \eqref{eq:2rv} vanishes identically.
 \end{enumerate}
 \end{theorem}
 
@@ -224,20 +224,20 @@ The sign of $A$ is that of $-w$, and $|A|\in RV_{-\tau}$.
 The second-order parameters attained by log-$\PH_2$ tails are exactly $\rho\in(-\infty,0]$, together with the exact Pareto tail. The value $\rho=0$ is attained only in case \textup{(Exp-Erlang)}, and every $\rho<0$ only in case \textup{(Exp-Exp)} with $\tau=-\rho$.
 \end{corollary}
 
-Case (Exp-Exp) belongs to the class of \citet{Hall1982}, $\bF(y)=Cy^{-\alpha}\{1+Dy^{\rho}+o(y^{\rho})\}$, and is the convex (or signed) Pareto mixture considered by \citet{FeuervergerHall1999}. Case (Exp-Erlang) is the canonical $\rho=0$ tail: its slowly varying part is $1+p\mu\log(y/u_0)$, a log factor of the kind that makes the Hill estimator converge slowly.
+Case (Exp-Exp) belongs to the class of \citet{Hall1982}, $\bF(y)=Cy^{-\alpha}\{1+Dy^{\rho}+o(y^{\rho})\}$, and is the convex (or signed) Pareto mixture considered by \citet{FeuervergerHall1999}. Case (Exp-Erlang) is the canonical $\rho=0$ tail: its slowly varying part is $1+\omega\mu\log(y/u_0)$, a log factor of the kind that makes the Hill estimator converge slowly.
 
 The next result makes the contrast with the Hill estimator concrete. Let $L(u)=\E[\log(Y/u)\mid Y>u]$ be the population version of the Hill estimator at threshold $u$.
 
 \begin{proposition}\label{prop:hill}
 Under a log-$\PH_2$ tail above $u_0$, the log-excess over any $u\ge u_0$ stays in the same sub-family with the same rate parameters, and only the weight changes as in \eqref{eq:weights} with $d=\log(u/u_0)$. The Hill functional satisfies:
 \begin{enumerate}
-\item[(a)] in case \textup{(Exp-Erlang)}, $L(u)=\xi(1+p_d)$ with $\xi=1/\mu$, so the bias is $L(u)-\xi=\xi p_d\sim \xi^2/\log u$;
+\item[(a)] in case \textup{(Exp-Erlang)}, $L(u)=\xi(1+\omega_d)$ with $\xi=1/\mu$, so the bias is $L(u)-\xi=\xi \omega_d\sim \xi^2/\log u$;
 \item[(b)] in case \textup{(Exp-Exp)}, $L(u)=\xi-\xi\,w_d\,\tau/(\theta+\tau)$ with $\xi=1/\theta$, so the bias is $O(u^{-\tau})=O(u^{\rho})$.
 \end{enumerate}
 In contrast, the MLE of $\mu$ (or of $\theta$) in the correctly specified $\PH_2$ sub-model is consistent for the tail index at every fixed threshold $u\ge u_0$.
 \end{proposition}
 
-Proposition~\ref{prop:hill} formalises the mechanism behind the eigenvalue plot. Under an Exp-Erlang tail, the Hill bias decays only like $1/\log u$, so lowering the threshold to gain data is heavily penalised. The PH$_2$ fit absorbs the slowly varying factor into the weight $p_d$, which is re-estimated at each threshold, and the rate parameter is threshold-invariant. This argument is exact only inside the model. Outside it, for example under a log-gamma tail with non-integer shape or a Burr tail, the Exp-Erlang fit can at best absorb the second-order term locally, and its bias must be assessed empirically (Section~\ref{sec:sim}).
+Proposition~\ref{prop:hill} formalises the mechanism behind the eigenvalue plot. Under an Exp-Erlang tail, the Hill bias decays only like $1/\log u$, so lowering the threshold to gain data is heavily penalised. The PH$_2$ fit absorbs the slowly varying factor into the weight $\omega_d$, which is re-estimated at each threshold, and the rate parameter is threshold-invariant. This argument is exact only inside the model. Outside it, for example under a log-gamma tail with non-integer shape or a Burr tail, the Exp-Erlang fit can at best absorb the second-order term locally, and its bias must be assessed empirically (Section~\ref{sec:sim}).
 
 \section{Likelihood inference for the Exp-Erlang sub-model}\label{sec:inference}
 
@@ -245,46 +245,46 @@ Proposition~\ref{prop:hill} formalises the mechanism behind the eigenvalue plot.
 
 Given log-excesses $E_1,\dots,E_k$ over $u$, the Exp-Erlang log-likelihood is
 \begin{equation}\label{eq:loglik}
-\ell(\mu,p)=k\log\mu-\mu\sum_{j=1}^kE_j+\sum_{j=1}^k\log(1-p+p\mu E_j),\qquad \mu>0,\ 0\le p\le1 .
+\ell(\mu,\omega)=k\log\mu-\mu\sum_{j=1}^kE_j+\sum_{j=1}^k\log(1-\omega+\omega\mu E_j),\qquad \mu>0,\ 0\le \omega\le1 .
 \end{equation}
-At $p=0$ it reduces to the exponential log-likelihood, whose maximiser is the Hill estimator. We maximise \eqref{eq:loglik} directly, using a logistic transform for $p$, analytic gradients and several starting values. The Exp-Exp likelihood is handled in the same way, with $w=-\theta/\tau+(1+\theta/\tau)\,\mathrm{expit}(c)$ (Appendix~\ref{app:computing}). Direct maximisation of the explicit densities of Proposition~\ref{prop:ph2} targets the same estimator as the EM algorithm used by \citet{KimKim2015}, is considerably faster, and returns the fitted sub-family. The tail index estimate is $\hat\xi=1/\hat\mu$, and a high quantile is estimated by $u\exp\{S^{-1}_{\hat\mu,\hat p}(n(1-p_{\mathrm{VaR}})/k)\}$, with $S$ from \eqref{eq:EE}.
+At $\omega=0$ it reduces to the exponential log-likelihood, whose maximiser is the Hill estimator. We maximise \eqref{eq:loglik} directly, using a logistic transform for $\omega$, analytic gradients and several starting values. The Exp-Exp likelihood is handled in the same way, with $w=-\theta/\tau+(1+\theta/\tau)\,\mathrm{expit}(c)$ (Appendix~\ref{app:computing}). Direct maximisation of the explicit densities of Proposition~\ref{prop:ph2} targets the same estimator as the EM algorithm used by \citet{KimKim2015}, is considerably faster, and returns the fitted sub-family. The tail index estimate is $\hat\xi=1/\hat\mu$, and a high quantile is estimated by $u\exp\{S^{-1}_{\hat\mu,\hat \omega}(n(1-q)/k)\}$, with $S$ from \eqref{eq:EE}.
 
 \subsection{Fisher information and its singularity at the Pareto boundary}
 
 Let $E_1(a)=\int_a^\infty e^{-s}s^{-1}\,ds$ denote the exponential integral \citep{AbramowitzStegun1964}.
 
 \begin{proposition}\label{prop:fisher}
-For $0<p<1$, put $a=(1-p)/p$ and $J=e^{a}E_1(a)$. The per-observation Fisher information of the Exp-Erlang model \eqref{eq:EE} is
+For $0<\omega<1$, put $a=(1-\omega)/\omega$ and $J=e^{a}E_1(a)$. The per-observation Fisher information of the Exp-Erlang model \eqref{eq:EE} is
 \begin{equation}\label{eq:fisher}
-I(\mu,p)=\begin{pmatrix}
-\dfrac{1+p(1-a+a^2J)}{\mu^2} & -\dfrac{1-aJ}{\mu p}\\[2ex]
--\dfrac{1-aJ}{\mu p} & \dfrac{J-p}{p^{3}}
+I(\mu,\omega)=\begin{pmatrix}
+\dfrac{1+\omega(1-a+a^2J)}{\mu^2} & -\dfrac{1-aJ}{\mu \omega}\\[2ex]
+-\dfrac{1-aJ}{\mu \omega} & \dfrac{J-\omega}{\omega^{3}}
 \end{pmatrix}.
 \end{equation}
-For $0<p<1$ the MLE is asymptotically normal, $\sqrt k(\hat\xi-\xi)\Rightarrow N(0,\sigma^2_\xi(p))$, with $\sigma^2_\xi(p)=\xi^4\,[I(\mu,p)^{-1}]_{11}$. The ratio $\sigma^2_\xi(p)/\xi^2$ depends on $p$ only.
+For $0<\omega<1$ the MLE is asymptotically normal, $\sqrt k(\hat\xi-\xi)\Rightarrow N(0,\sigma^2_\xi(\omega))$, with $\sigma^2_\xi(\omega)=\xi^4\,[I(\mu,\omega)^{-1}]_{11}$. The ratio $\sigma^2_\xi(\omega)/\xi^2$ depends on $\omega$ only.
 \end{proposition}
 
-We verified \eqref{eq:fisher} against Monte Carlo estimates of the score covariance to three significant digits. Table~\ref{tab:infl} reports the variance of $\hat\xi$ relative to $\xi^2$, the asymptotic variance of the Hill estimator under an exact Pareto tail. The extra parameter is cheap when the Erlang component is substantial, but becomes very expensive as $p\downarrow 0$.
+We verified \eqref{eq:fisher} against Monte Carlo estimates of the score covariance to three significant digits. Table~\ref{tab:infl} reports the variance of $\hat\xi$ relative to $\xi^2$, the asymptotic variance of the Hill estimator under an exact Pareto tail. The extra parameter is cheap when the Erlang component is substantial, but becomes very expensive as $\omega\downarrow 0$.
 
 \input{tables/tab_infl}
 
 \begin{proposition}\label{prop:singular}
-As $p\downarrow0$, $I(\mu,p)\to I_0=\begin{pmatrix}\mu^{-2}&-\mu^{-1}\\-\mu^{-1}&1\end{pmatrix}$, which is singular. More precisely, $\det I(\mu,p)=4p^2/\mu^2+O(p^3)$ and
+As $\omega\downarrow0$, $I(\mu,\omega)\to I_0=\begin{pmatrix}\mu^{-2}&-\mu^{-1}\\-\mu^{-1}&1\end{pmatrix}$, which is singular. More precisely, $\det I(\mu,\omega)=4\omega^2/\mu^2+O(\omega^3)$ and
 \begin{equation}\label{eq:blowup}
-\frac{\sigma^2_\xi(p)}{\xi^2}=\frac{1}{4p^2}\{1+O(p)\}.
+\frac{\sigma^2_\xi(\omega)}{\xi^2}=\frac{1}{4\omega^2}\{1+O(\omega)\}.
 \end{equation}
-At $p=0$ the two scores are collinear: $\partial_p\ell=-\mu\,\partial_\mu\ell=\mu E-1$.
+At $\omega=0$ the two scores are collinear: $\partial_\omega\ell=-\mu\,\partial_\mu\ell=\mu E-1$.
 \end{proposition}
 
 At the Pareto boundary, the Exp-Erlang model therefore has a singular information matrix with the true parameter on the edge of the parameter space. Standard $\sqrt k$ asymptotics fail there \citep{SelfLiang1987,Rotnitzky2000}. To first order, a small Erlang component cannot be told apart from a small change in the tail rate. This is the precise sense in which the departure from an exact Pareto tail, and hence the second-order case, is hard to identify, and it is consistent with the selection behaviour in Section~\ref{sec:sim}.
 
 \subsection{Confidence intervals}
 
-Wald intervals based on \eqref{eq:fisher} inherit the singularity: when $\hat p$ is small they become extremely wide or numerically undefined. We therefore recommend the profile-likelihood interval
+Wald intervals based on \eqref{eq:fisher} inherit the singularity: when $\hat \omega$ is small they become extremely wide or numerically undefined. We therefore recommend the profile-likelihood interval
 \begin{equation}\label{eq:profile}
-\Big\{\xi=1/\mu:\ 2\big[\ell(\hat\mu,\hat p)-\max_{0\le p\le1}\ell(\mu,p)\big]\le\chi^2_{1,0.95}\Big\},
+\Big\{\xi=1/\mu:\ 2\big[\ell(\hat\mu,\hat \omega)-\max_{0\le \omega\le1}\ell(\mu,\omega)\big]\le\chi^2_{1,0.95}\Big\},
 \end{equation}
-in which the inner maximisation includes the boundary $p=0$. Its coverage is examined in Section~\ref{sec:coverage}.
+in which the inner maximisation includes the boundary $\omega=0$. Its coverage is examined in Section~\ref{sec:coverage}.
 
 \subsection{The Exp-Exp sub-family and model selection}\label{sec:selection}
 
@@ -297,19 +297,19 @@ Once the tail beyond a threshold $u$ has been fitted, the quantities an actuary 
 \subsection{Closed forms}
 
 \begin{proposition}\label{prop:risk}
-Suppose that $\Pr(Y>y\mid Y>u)=(y/u)^{-\mu}\{1+p\mu\log(y/u)\}$ for $y\ge u$, with $\mu>1$ and $0\le p\le1$ (the Exp-Erlang tail \eqref{eq:tailEE}). For $d\ge u$ write $a=d/u$. Then:
+Suppose that $\Pr(Y>y\mid Y>u)=(y/u)^{-\mu}\{1+\omega\mu\log(y/u)\}$ for $y\ge u$, with $\mu>1$ and $0\le \omega\le1$ (the Exp-Erlang tail \eqref{eq:tailEE}). For $d\ge u$ write $a=d/u$. Then:
 \begin{enumerate}
 \item[(a)] the stop-loss transform is
 \begin{equation}\label{eq:stoploss}
-\Pi_u(d):=\E[(Y-d)_+\mid Y>u]=\frac{u\,a^{1-\mu}}{\mu-1}\Big\{1+p\mu\Big(\log a+\frac1{\mu-1}\Big)\Big\};
+\Pi_u(d):=\E[(Y-d)_+\mid Y>u]=\frac{u\,a^{1-\mu}}{\mu-1}\Big\{1+\omega\mu\Big(\log a+\frac1{\mu-1}\Big)\Big\};
 \end{equation}
 \item[(b)] the mean excess function is
 \begin{equation}\label{eq:meanexcess}
-e(d)=\E[Y-d\mid Y>d]=\frac{d}{\mu-1}\Big\{1+\frac{p\mu}{(\mu-1)(1+p\mu\log a)}\Big\};
+e(d)=\E[Y-d\mid Y>d]=\frac{d}{\mu-1}\Big\{1+\frac{\omega\mu}{(\mu-1)(1+\omega\mu\log a)}\Big\};
 \end{equation}
 \item[(c)] for $q$ with $1-q<\pi_u$, the Value-at-Risk $v_q=\VaR_q(Y)$ solves
 \[
-(v_q/u)^{-\mu}\{1+p\mu\log(v_q/u)\}=(1-q)/\pi_u ,
+(v_q/u)^{-\mu}\{1+\omega\mu\log(v_q/u)\}=(1-q)/\pi_u ,
 \]
 and the expected shortfall is
 \begin{equation}\label{eq:es}
@@ -320,19 +320,19 @@ and the expected shortfall is
 For $\mu\le1$ the quantities in (a), (b) and the expected shortfall are infinite, while VaR and layer premiums remain finite.
 \end{proposition}
 
-The corresponding expressions for the Pareto tail of the Hill model are the case $p=0$, $\Pi_u(d)=u\,a^{1-\alpha}/(\alpha-1)$. For the GPD fitted to $Y-u$ they are $\Pi_u(d)=(\sigma+\xi c)(1-\xi)^{-1}(1+\xi c/\sigma)^{-1/\xi}$ with $c=d-u$ and $\xi<1$. All three models therefore give closed-form expected shortfall and layer premiums. They differ in how they extrapolate beyond the data, which is exactly where the threshold choice enters.
+The corresponding expressions for the Pareto tail of the Hill model are the case $\omega=0$, $\Pi_u(d)=u\,a^{1-\alpha}/(\alpha-1)$. For the GPD fitted to $Y-u$ they are $\Pi_u(d)=(\sigma+\xi c)(1-\xi)^{-1}(1+\xi c/\sigma)^{-1/\xi}$ with $c=d-u$ and $\xi<1$. All three models therefore give closed-form expected shortfall and layer premiums. They differ in how they extrapolate beyond the data, which is exactly where the threshold choice enters.
 
 \begin{remark}[Mean excess and the second-order term]\label{rem:me}
-By \eqref{eq:meanexcess}, $e(d)/d\to1/(\mu-1)=\xi/(1-\xi)$ as $d\to\infty$, the slope of the linear mean excess function of a GPD with shape $\xi$. The approach to this slope is governed by the factor $\{1+p\mu\log(d/u)\}^{-1}$, so it is only logarithmic. This is the $\rho=0$ behaviour of Theorem~\ref{thm:2rv} seen through the mean excess plot. A GPD fitted at a moderate threshold reads the slope from a region where the factor is still far from one, which is why GPD-based layer premiums for a tail of Exp-Erlang type depend strongly on the threshold.
+By \eqref{eq:meanexcess}, $e(d)/d\to1/(\mu-1)=\xi/(1-\xi)$ as $d\to\infty$, the slope of the linear mean excess function of a GPD with shape $\xi$. The approach to this slope is governed by the factor $\{1+\omega\mu\log(d/u)\}^{-1}$, so it is only logarithmic. This is the $\rho=0$ behaviour of Theorem~\ref{thm:2rv} seen through the mean excess plot. A GPD fitted at a moderate threshold reads the slope from a region where the factor is still far from one, which is why GPD-based layer premiums for a tail of Exp-Erlang type depend strongly on the threshold.
 \end{remark}
 
 \subsection{Interval estimates for risk measures}\label{sec:riskci}
 
-Each quantity in Proposition~\ref{prop:risk} is a strictly decreasing function of the tail rate $\mu$ for fixed $p$. This follows because $\partial_\mu S(x)=-x\,e^{-\mu x}(1-p+p\mu x)<0$ for the log-excess survival function $S$ of \eqref{eq:EE}, so every quantile and every integral of $S$ decreases in $\mu$. Similarly, the GPD quantities are increasing in $\sigma$ for fixed $\xi$, and the Pareto quantities are decreasing in $\alpha$. For a risk measure $g$ with estimate $\hat g=g(\hat\mu,\hat p)$, the profile log-likelihood
+Each quantity in Proposition~\ref{prop:risk} is a strictly decreasing function of the tail rate $\mu$ for fixed $\omega$. This follows because $\partial_\mu S(x)=-x\,e^{-\mu x}(1-\omega+\omega\mu x)<0$ for the log-excess survival function $S$ of \eqref{eq:EE}, so every quantile and every integral of $S$ decreases in $\mu$. Similarly, the GPD quantities are increasing in $\sigma$ for fixed $\xi$, and the Pareto quantities are decreasing in $\alpha$. For a risk measure $g$ with estimate $\hat g=g(\hat\mu,\hat \omega)$, the profile log-likelihood
 \[
-\ell^*(v)=\max_{0\le p\le1}\ \ell\big(\mu_v(p),p\big),\qquad g\big(\mu_v(p),p\big)=v,
+\ell^*(v)=\max_{0\le \omega\le1}\ \ell\big(\mu_v(\omega),\omega\big),\qquad g\big(\mu_v(\omega),\omega\big)=v,
 \]
-is therefore computed by solving a monotone equation for $\mu_v(p)$ and maximising over the single parameter $p$. The 95\% interval is $\{v:2[\ell(\hat\mu,\hat p)-\ell^*(v)]\le\chi^2_{1,0.95}\}$, the analogue of \eqref{eq:profile}. As in the usual profile-likelihood intervals for POT return levels \citep{Coles2001}, the intervals are conditional on the threshold and on $\pi_u$. For expected shortfall the upper limit can be infinite when the data are compatible with $\mu\le1$. Section~\ref{sec:coveragerisk} examines the coverage of these intervals for VaR and expected shortfall, and Section~\ref{sec:datarisk} applies them to the Danish data.
+is therefore computed by solving a monotone equation for $\mu_v(\omega)$ and maximising over the single parameter $\omega$. The 95\% interval is $\{v:2[\ell(\hat\mu,\hat \omega)-\ell^*(v)]\le\chi^2_{1,0.95}\}$, the analogue of \eqref{eq:profile}. As in the usual profile-likelihood intervals for POT return levels \citep{Coles2001}, the intervals are conditional on the threshold and on $\pi_u$. For expected shortfall the upper limit can be infinite when the data are compatible with $\mu\le1$. Section~\ref{sec:coveragerisk} examines the coverage of these intervals for VaR and expected shortfall, and Section~\ref{sec:datarisk} applies them to the Danish data.
 
 \section{Simulation study}\label{sec:sim}
 
@@ -340,7 +340,7 @@ is therefore computed by solving a monotone equation for $\mu_v(p)$ and maximisi
 
 All data-generating processes (DGPs) have tail index $\alpha=2$ ($\xi=0.5$), so that they differ only in their second-order behaviour. They are paired, inside and outside the PH$_2$ class, at $\rho=0$ and $\rho=-0.5$:
 \begin{itemize}
-\item PH$_2$-Erlang ($\rho=0$, in class): $\log Y\sim 0.5\,\mathrm{Exp}(2)+0.5\,\mathrm{Erlang}(2,2)$, i.e.\ \eqref{eq:tailEE} with $\mu=2$, $p=0.5$, $u_0=1$;
+\item PH$_2$-Erlang ($\rho=0$, in class): $\log Y\sim 0.5\,\mathrm{Exp}(2)+0.5\,\mathrm{Erlang}(2,2)$, i.e.\ \eqref{eq:tailEE} with $\mu=2$, $\omega=0.5$, $u_0=1$;
 \item Loggamma ($\rho=0$, not in class): $\log Y\sim\mathrm{Gamma}(1.5,\ \text{rate } 2)$;
 \item Burr ($\rho=-0.5$, not in class): $\bF(y)=(1+y^{0.5})^{-4}$;
 \item Two-Pareto ($\rho=-0.5$, in class): $\bF(y)=0.3y^{-2}+0.7y^{-2.5}$, $y\ge1$, i.e.\ \eqref{eq:tail2E} with $\theta=2$, $\tau=0.5$, $w=0.7$;
@@ -357,7 +357,7 @@ For each DGP we draw $R=500$ samples of size $n=2000$ (as in \citet{KimKim2015})
 \item the Exp-Exp sub-family;
 \item PH$_2$ with the sub-family chosen by AIC (AIC) or by BIC.
 \end{itemize}
-The threshold grid is $k\in\{25,50,100,150,200,300,400,600,800,1000\}$ for $n=2000$, and five times these values for $n=10\,000$, so that $k$ ranges from $1.25\%$ to $50\%$ of the sample. For $n=10\,000$ we also refit Hill and the PH$_2$ models to the min-shifted log-excesses $\log\{(Y-m)/(u-m)\}$, $m=\min_iY_i$ (Exp-Erlang$_s$); the GPD fit on $Y-u$ is unaffected by the shift. The target quantile is $\VaR_p$ with $p=1-1/n$, which requires genuine extrapolation. We report the root mean squared error (RMSE) and bias of $\hat\xi$, and the RMSE of $\log(\widehat{\VaR}_p/\VaR_p)$, truncated at $\pm3$; the truncation is active only for the Hill estimator under the Burr DGP. To summarise sensitivity to the threshold, we report both the best RMSE over the grid (an oracle choice of threshold) and the worst RMSE over the grid, excluding the smallest $k$. All code, raw estimates and summary files are available with the paper (see the Data availability statement).
+The threshold grid is $k\in\{25,50,100,150,200,300,400,600,800,1000\}$ for $n=2000$, and five times these values for $n=10\,000$, so that $k$ ranges from $1.25\%$ to $50\%$ of the sample. For $n=10\,000$ we also refit Hill and the PH$_2$ models to the min-shifted log-excesses $\log\{(Y-m)/(u-m)\}$, $m=\min_iY_i$ (Exp-Erlang$_s$); the GPD fit on $Y-u$ is unaffected by the shift. The target quantile is $\VaR_q$ with $q=1-1/n$, which requires genuine extrapolation. We report the root mean squared error (RMSE) and bias of $\hat\xi$, and the RMSE of $\log(\widehat{\VaR}_q/\VaR_q)$, truncated at $\pm3$; the truncation is active only for the Hill estimator under the Burr DGP. To summarise sensitivity to the threshold, we report both the best RMSE over the grid (an oracle choice of threshold) and the worst RMSE over the grid, excluding the smallest $k$. All code, raw estimates and summary files are available with the paper (see the Data availability statement).
 
 \subsection{Tail index}\label{sec:simxi}
 
@@ -367,7 +367,7 @@ First, the GPD MLE is very unstable when the number of exceedances is small: its
 
 Second, the Exp-Erlang sub-model has the flattest RMSE curves. Its worst RMSE over the grid is the smallest of all methods for the PH$_2$-Erlang, Burr and GPD DGPs, and its best RMSE is the smallest for PH$_2$-Erlang ($0.039$ against $0.073$ for GPD and $0.100$ for Hill), Loggamma, Burr and GPD. For the in-class $\rho=0$ DGP this is what Proposition~\ref{prop:hill} predicts. That the advantage extends to the out-of-class Loggamma and Burr tails shows that the extra log factor absorbs a substantial part of the second-order bias in practice.
 
-Third, the Hill estimator is the best method for the Two-Pareto and Fr\'echet DGPs. In these tails the second-order term is weak at the thresholds considered, and the Hill estimator's lower variance dominates. Exp-Erlang pays for its flexibility with a stable negative bias, between $-0.12$ and $-0.05$ for $k\ge50$, consistent with the variance and identifiability cost near $p=0$ described in Proposition~\ref{prop:singular}.
+Third, the Hill estimator is the best method for the Two-Pareto and Fr\'echet DGPs. In these tails the second-order term is weak at the thresholds considered, and the Hill estimator's lower variance dominates. Exp-Erlang pays for its flexibility with a stable negative bias, between $-0.12$ and $-0.05$ for $k\ge50$, consistent with the variance and identifiability cost near $\omega=0$ described in Proposition~\ref{prop:singular}.
 
 The AIC-selected PH$_2$ fit is clearly worse than Exp-Erlang alone for most DGPs; Section~\ref{sec:rhoid} explains why.
 
@@ -426,7 +426,7 @@ The min-shift does what it is designed for and no more. For the GPD with locatio
 
 \subsection{Coverage of interval estimates}\label{sec:coverage}
 
-Table~\ref{tab:cov} reports the coverage of nominal 95\% intervals for $\xi$ when $n=2000$. Where the Exp-Erlang fit is approximately unbiased, the profile-likelihood interval \eqref{eq:profile} attains close to nominal coverage: $0.92$--$0.97$ under the in-class PH$_2$-Erlang DGP, $0.88$--$0.96$ under Loggamma, and $0.93$--$0.96$ under the GPD for $k\le500$. Wald intervals based on \eqref{eq:fisher} are unreliable, because $\hat p$ is close to zero in a substantial fraction of samples (last column), where the interval becomes uninformative. The Hill interval $\hat\xi^H\pm1.96\,\hat\xi^H/\sqrt k$ under-covers in every setting, often severely, because its bias is large relative to its standard error. No interval can correct a biased point estimate: under the Two-Pareto DGP, where Exp-Erlang has a bias of about $-0.09$, and under the GPD at $k=1000$, where the log-scale fit breaks down, the profile interval also fails. Interval estimates are therefore only as reliable as the threshold region from which they are taken, which reinforces recommendation~1 in Section~\ref{sec:discussion}.
+Table~\ref{tab:cov} reports the coverage of nominal 95\% intervals for $\xi$ when $n=2000$. Where the Exp-Erlang fit is approximately unbiased, the profile-likelihood interval \eqref{eq:profile} attains close to nominal coverage: $0.92$--$0.97$ under the in-class PH$_2$-Erlang DGP, $0.88$--$0.96$ under Loggamma, and $0.93$--$0.96$ under the GPD for $k\le500$. Wald intervals based on \eqref{eq:fisher} are unreliable, because $\hat \omega$ is close to zero in a substantial fraction of samples (last column), where the interval becomes uninformative. The Hill interval $\hat\xi^H\pm1.96\,\hat\xi^H/\sqrt k$ under-covers in every setting, often severely, because its bias is large relative to its standard error. No interval can correct a biased point estimate: under the Two-Pareto DGP, where Exp-Erlang has a bias of about $-0.09$, and under the GPD at $k=1000$, where the log-scale fit breaks down, the profile interval also fails. Interval estimates are therefore only as reliable as the threshold region from which they are taken, which reinforces recommendation~1 in Section~\ref{sec:discussion}.
 
 \IfFileExists{tables/tab_cov.tex}{\input{tables/tab_cov}}{\todo{Coverage table pending: run \texttt{sim/fisher\_B.py coverage} and \texttt{make\_tables.py}.}}
 
@@ -440,7 +440,7 @@ Table~\ref{tab:covrisk} reports the coverage of the 95\% profile-likelihood inte
 
 We apply the methods to the Danish fire insurance losses analysed by \citet{McNeil1997} and \citet{Resnick1997}, among others: $n=2167$ losses from 1980--1990, in millions of Danish kroner. All losses exceed one million kroner, so the data are left-truncated at $1$. As the support of the underlying loss starts at zero, we follow \citet{KimKim2015} and do not apply the min-shift; all fits use the log-excesses $\log(Y/u)$. We compute the Hill, GPD and Exp-Erlang estimates at 30 thresholds, with $k$ ranging from 22 to 1084 exceedances on a logarithmic grid ($u$ from about 26 down to 1.8), together with 95\% profile-likelihood intervals \eqref{eq:profile} for the Exp-Erlang tail index. Figure~\ref{fig:danish} shows $\hat\xi$ and $\widehat{\VaR}_{0.995}$ against $k$. Table~\ref{tab:danish} gives the estimates at five thresholds, and Table~\ref{tab:danishsd} measures how much each estimate moves across thresholds within three windows.
 
-Three regions can be distinguished. For the highest thresholds ($k\le56$, $u\gtrsim16$) the Exp-Erlang fit returns $\hat p\approx0$ and coincides with the Hill estimator, with $\hat\xi$ between $0.52$ and $0.59$: in the extreme tail the data are consistent with an exact Pareto tail, and the profile intervals are wide, as Proposition~\ref{prop:singular} predicts near the boundary. For intermediate thresholds ($64\le k\le188$, $u\approx6$--$14$) the Erlang weight becomes substantial ($\hat p\approx0.3$--$0.7$), and the three methods diverge. The Hill estimate rises steadily from $0.58$ to $0.75$, while the Exp-Erlang estimate ($0.41$--$0.50$) stays close to the GPD estimate. This is the pattern expected when the log-excesses are not exponential, so that the Hill estimator picks up second-order bias as the threshold decreases (Proposition~\ref{prop:hill}). For the lowest thresholds ($k\ge200$, $u\lesssim5.6$) all three estimates are fairly flat, but at different levels: about $0.68$--$0.73$ for Hill, $0.58$--$0.73$ for GPD and $0.55$--$0.65$ for Exp-Erlang. Measured by the standard deviation of $\hat\xi$ across thresholds, Exp-Erlang is the most stable estimator of the three over $50\le k\le200$ and over all thresholds together, while Hill is the flattest over $k\ge200$ (Table~\ref{tab:danishsd}). A flat Hill curve does not imply an unbiased one, however: in the simulations the Hill bias grew steadily with $k$ for the $\rho=0$ and GPD-type tails, and the Hill plateau here lies above both the GPD and the Exp-Erlang estimates at 11 of these 13 thresholds, close to the upper end of the Exp-Erlang profile intervals. Taking the region $k\ge200$, where the Exp-Erlang and GPD estimates broadly agree, suggests $\xi\approx0.55$--$0.65$, i.e.\ $\alpha\approx1.5$--$1.8$, with a finite mean and an infinite variance.
+Three regions can be distinguished. For the highest thresholds ($k\le56$, $u\gtrsim16$) the Exp-Erlang fit returns $\hat \omega\approx0$ and coincides with the Hill estimator, with $\hat\xi$ between $0.52$ and $0.59$: in the extreme tail the data are consistent with an exact Pareto tail, and the profile intervals are wide, as Proposition~\ref{prop:singular} predicts near the boundary. For intermediate thresholds ($64\le k\le188$, $u\approx6$--$14$) the Erlang weight becomes substantial ($\hat \omega\approx0.3$--$0.7$), and the three methods diverge. The Hill estimate rises steadily from $0.58$ to $0.75$, while the Exp-Erlang estimate ($0.41$--$0.50$) stays close to the GPD estimate. This is the pattern expected when the log-excesses are not exponential, so that the Hill estimator picks up second-order bias as the threshold decreases (Proposition~\ref{prop:hill}). For the lowest thresholds ($k\ge200$, $u\lesssim5.6$) all three estimates are fairly flat, but at different levels: about $0.68$--$0.73$ for Hill, $0.58$--$0.73$ for GPD and $0.55$--$0.65$ for Exp-Erlang. Measured by the standard deviation of $\hat\xi$ across thresholds, Exp-Erlang is the most stable estimator of the three over $50\le k\le200$ and over all thresholds together, while Hill is the flattest over $k\ge200$ (Table~\ref{tab:danishsd}). A flat Hill curve does not imply an unbiased one, however: in the simulations the Hill bias grew steadily with $k$ for the $\rho=0$ and GPD-type tails, and the Hill plateau here lies above both the GPD and the Exp-Erlang estimates at 11 of these 13 thresholds, close to the upper end of the Exp-Erlang profile intervals. Taking the region $k\ge200$, where the Exp-Erlang and GPD estimates broadly agree, suggests $\xi\approx0.55$--$0.65$, i.e.\ $\alpha\approx1.5$--$1.8$, with a finite mean and an infinite variance.
 
 The differences matter for risk measures. Across all thresholds, the Exp-Erlang estimate of $\VaR_{0.995}$ ranges from $38.4$ to $45.3$, against $36.6$--$46.5$ for GPD and $38.4$--$50.6$ for Hill. Its standard deviation across thresholds is the smallest of the three overall and for $k\ge200$; there it is a little over half that of the GPD and under 40\% of that of the Hill estimate. For $50\le k\le200$ the GPD estimate of $\VaR_{0.995}$ is the most stable. For $\VaR_{0.999}$, which requires extrapolation beyond all but two or three observations, the Exp-Erlang estimates range from $87$ to $136$, against $89$--$148$ for GPD and $88$--$170$ for Hill. All model-based estimates of $\VaR_{0.995}$ exceed the empirical $99.5\%$ quantile ($34.8$). The empirical quantile is itself based on about eleven observations, however, so this comparison cannot rank the methods.
 
@@ -485,7 +485,7 @@ The simulation evidence, however, points to a more specific conclusion than the 
 For practitioners we suggest the following.
 \begin{enumerate}
 \item Plot the Exp-Erlang tail index estimate against the threshold, with profile-likelihood bands, alongside the Hill and GPD estimates. Choose the tail index from the region in which the Exp-Erlang estimate is stable. As in \citet{KimKim2015}, this region typically begins at a much lower threshold than for the Hill plot.
-\item If the Exp-Erlang fit gives $\hat p$ close to zero over the stable region, the data are consistent with a nearly exact Pareto tail. The Hill estimator is then preferable because of its smaller variance (Proposition~\ref{prop:singular}).
+\item If the Exp-Erlang fit gives $\hat \omega$ close to zero over the stable region, the data are consistent with a nearly exact Pareto tail. The Hill estimator is then preferable because of its smaller variance (Proposition~\ref{prop:singular}).
 \item Apply the min-shift of \citet{KimKim2015} only when the support of the losses demonstrably starts away from zero.
 \item Do not interpret the PH$_2$ sub-family selected by AIC or BIC, or a fitted $\tau$, as an estimate of the second-order parameter. If $\rho$ is of interest, use a dedicated estimator \citep{FragaAlves2003,Goegebeur2010}.
 \item For capital and reinsurance work, report expected shortfall and layer premiums from the Exp-Erlang tail together with their profile-likelihood intervals (Section~\ref{sec:riskci}), and compare them across thresholds and with the GPD and Pareto values. The spread across thresholds and methods is a direct measure of the model risk that the threshold choice introduces.
@@ -518,21 +518,21 @@ Write $T=\begin{pmatrix}-\lambda_1&q_1\\q_2&-\lambda_2\end{pmatrix}$ with $\lamb
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:ph2}]
-($\Rightarrow$) If $T$ has distinct eigenvalues $-\theta>-(\theta+\tau)$, then $e^{Tx}=e^{-\theta x}P_1+e^{-(\theta+\tau)x}P_2$ for the spectral projections $P_1,P_2$, so $S(x)=\beta e^{Tx}\mathbf 1=c_1e^{-\theta x}+c_2e^{-(\theta+\tau)x}$ with $c_1+c_2=S(0)=1$. Put $c_1=1-w$ and $c_2=w$. Since $f=-S'$ is a density, $f(0)=\theta+w\tau\ge0$, giving $w\ge-\theta/\tau$. As $x\to\infty$, $f(x)\sim(1-w)\theta e^{-\theta x}$ unless $w=1$, so $w\le1$. If $T$ has a double eigenvalue $-\mu$, then $T=-\mu I+N$ with $N^2=0$, so $e^{Tx}=e^{-\mu x}(I+Nx)$ and $S(x)=e^{-\mu x}(1+cx)$ with $c=\beta N\mathbf 1$. Writing $c=p\mu$ gives $f(x)=\mu e^{-\mu x}(1-p+p\mu x)$; nonnegativity at $x=0$ gives $p\le1$ and nonnegativity as $x\to\infty$ gives $p\ge0$.
+($\Rightarrow$) If $T$ has distinct eigenvalues $-\theta>-(\theta+\tau)$, then $e^{Tx}=e^{-\theta x}P_1+e^{-(\theta+\tau)x}P_2$ for the spectral projections $P_1,P_2$, so $S(x)=\beta e^{Tx}\mathbf 1=c_1e^{-\theta x}+c_2e^{-(\theta+\tau)x}$ with $c_1+c_2=S(0)=1$. Put $c_1=1-w$ and $c_2=w$. Since $f=-S'$ is a density, $f(0)=\theta+w\tau\ge0$, giving $w\ge-\theta/\tau$. As $x\to\infty$, $f(x)\sim(1-w)\theta e^{-\theta x}$ unless $w=1$, so $w\le1$. If $T$ has a double eigenvalue $-\mu$, then $T=-\mu I+N$ with $N^2=0$, so $e^{Tx}=e^{-\mu x}(I+Nx)$ and $S(x)=e^{-\mu x}(1+cx)$ with $c=\beta N\mathbf 1$. Writing $c=\omega\mu$ gives $f(x)=\mu e^{-\mu x}(1-\omega+\omega\mu x)$; nonnegativity at $x=0$ gives $\omega\le1$ and nonnegativity as $x\to\infty$ gives $\omega\ge0$.
 
-($\Leftarrow$) For \eqref{eq:cox2E} the absorption time is $\mathrm{Exp}(\theta+\tau)$ with probability $1-q$ and the sum of independent $\mathrm{Exp}(\theta+\tau)$ and $\mathrm{Exp}(\theta)$ variables with probability $q$. Its density is
+($\Leftarrow$) For \eqref{eq:cox2E} the absorption time is $\mathrm{Exp}(\theta+\tau)$ with probability $1-\kappa$ and the sum of independent $\mathrm{Exp}(\theta+\tau)$ and $\mathrm{Exp}(\theta)$ variables with probability $\kappa$. Its density is
 \[
-(1-q)(\theta+\tau)e^{-(\theta+\tau)x}+q\,\frac{\theta(\theta+\tau)}{\tau}\big(e^{-\theta x}-e^{-(\theta+\tau)x}\big).
+(1-\kappa)(\theta+\tau)e^{-(\theta+\tau)x}+\kappa\,\frac{\theta(\theta+\tau)}{\tau}\big(e^{-\theta x}-e^{-(\theta+\tau)x}\big).
 \]
-The coefficient of $\theta e^{-\theta x}$ is $q(\theta+\tau)/\tau=1-w$, and that of $(\theta+\tau)e^{-(\theta+\tau)x}$ is $1-q-q\theta/\tau=w$, as required. Finally, $q\le1$ if and only if $w\ge-\theta/\tau$, and $q\ge0$ if and only if $w\le1$. The Exp-Erlang case is the same computation with $\theta+\tau$ and $\theta$ both replaced by $\mu$: the absorption time is $\mathrm{Exp}(\mu)$ with probability $1-p$ and $\mathrm{Erlang}(2,\mu)$ with probability $p$.
+The coefficient of $\theta e^{-\theta x}$ is $\kappa(\theta+\tau)/\tau=1-w$, and that of $(\theta+\tau)e^{-(\theta+\tau)x}$ is $1-\kappa-\kappa\theta/\tau=w$, as required. Finally, $\kappa\le1$ if and only if $w\ge-\theta/\tau$, and $\kappa\ge0$ if and only if $w\le1$. The Exp-Erlang case is the same computation with $\theta+\tau$ and $\theta$ both replaced by $\mu$: the absorption time is $\mathrm{Exp}(\mu)$ with probability $1-\omega$ and $\mathrm{Erlang}(2,\mu)$ with probability $\omega$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:tails}]
-$\Pr(Y>y\mid Y>u_0)=S(\log(y/u_0))$ with $S$ from Proposition~\ref{prop:ph2}. The density of \eqref{eq:tailEE} is $(1-p)\mu u_0^{\mu}y^{-\mu-1}+p\mu^2u_0^{\mu}y^{-\mu-1}\log(y/u_0)$, the stated mixture.
+$\Pr(Y>y\mid Y>u_0)=S(\log(y/u_0))$ with $S$ from Proposition~\ref{prop:ph2}. The density of \eqref{eq:tailEE} is $(1-\omega)\mu u_0^{\mu}y^{-\mu-1}+\omega\mu^2u_0^{\mu}y^{-\mu-1}\log(y/u_0)$, the stated mixture.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:2rv}]
-(a) With $s=\log(t/u_0)$, $\bF(tx)/\bF(t)=x^{-\mu}\{1+p\mu(s+\log x)\}/(1+p\mu s)=x^{-\mu}\{1+A(t)\log x\}$, which gives \eqref{eq:AEE}. Here $A(t)\to0$ and $A$ is slowly varying, so $\rho=0$.
+(a) With $s=\log(t/u_0)$, $\bF(tx)/\bF(t)=x^{-\mu}\{1+\omega\mu(s+\log x)\}/(1+\omega\mu s)=x^{-\mu}\{1+A(t)\log x\}$, which gives \eqref{eq:AEE}. Here $A(t)\to0$ and $A$ is slowly varying, so $\rho=0$.
 (b) With $D(t)=1-w+we^{-\tau s}>0$,
 \[
 \frac{\bF(tx)}{\bF(t)}-x^{-\theta}=x^{-\theta}\Big\{\frac{1-w+we^{-\tau s}x^{-\tau}}{D(t)}-1\Big\}=x^{-\theta}\frac{we^{-\tau s}(x^{-\tau}-1)}{D(t)},
@@ -542,40 +542,40 @@ which equals $A(t)x^{-\theta}(x^{-\tau}-1)/(-\tau)$ with $A$ as in \eqref{eq:A2E
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:range}]
-By Theorem~\ref{thm:2rv}, case (Exp-Erlang) with $p>0$ gives $\rho=0$, and case (Exp-Exp) gives $\rho=-\tau$, where $\tau>0$ is arbitrary; the remaining cases are exactly Pareto.
+By Theorem~\ref{thm:2rv}, case (Exp-Erlang) with $\omega>0$ gives $\rho=0$, and case (Exp-Exp) gives $\rho=-\tau$, where $\tau>0$ is arbitrary; the remaining cases are exactly Pareto.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:hill}]
-The first statement is \eqref{eq:excess} applied to the representations of Proposition~\ref{prop:ph2}, with the weights obtained from $S(d+x)/S(d)$. (a) Under \eqref{eq:EE} with weight $p_d$, $\E E=(1-p_d)/\mu+2p_d/\mu=(1+p_d)/\mu$, and $p_d=p/(1+p\mu d)\sim1/(\mu\log u)$. (b) Under \eqref{eq:2E} with weight $w_d$, $\E E=(1-w_d)/\theta+w_d/(\theta+\tau)=\xi-\xi w_d\tau/(\theta+\tau)$, and $w_d=O(e^{-\tau d})=O(u^{-\tau})$. Consistency of the MLE at a fixed threshold follows because the log-excesses are i.i.d.\ from a member of the sub-model with the same rate parameters, and standard MLE theory applies in the interior of the parameter space; at the boundary $p_d=0$ (exact Pareto) consistency still holds since the Hill estimator is then the restricted MLE.
+The first statement is \eqref{eq:excess} applied to the representations of Proposition~\ref{prop:ph2}, with the weights obtained from $S(d+x)/S(d)$. (a) Under \eqref{eq:EE} with weight $\omega_d$, $\E E=(1-\omega_d)/\mu+2\omega_d/\mu=(1+\omega_d)/\mu$, and $\omega_d=\omega/(1+\omega\mu d)\sim1/(\mu\log u)$. (b) Under \eqref{eq:2E} with weight $w_d$, $\E E=(1-w_d)/\theta+w_d/(\theta+\tau)=\xi-\xi w_d\tau/(\theta+\tau)$, and $w_d=O(e^{-\tau d})=O(u^{-\tau})$. Consistency of the MLE at a fixed threshold follows because the log-excesses are i.i.d.\ from a member of the sub-model with the same rate parameters, and standard MLE theory applies in the interior of the parameter space; at the boundary $\omega_d=0$ (exact Pareto) consistency still holds since the Hill estimator is then the restricted MLE.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:fisher}]
-Let $Z=\mu E$ and $D=1-p+pZ$. The density of $Z$ is $D\,e^{-z}$, $z>0$. Differentiating \eqref{eq:loglik} for one observation gives
+Let $Z=\mu E$ and $D=1-\omega+\omega Z$. The density of $Z$ is $D\,e^{-z}$, $z>0$. Differentiating \eqref{eq:loglik} for one observation gives
 \[
-\partial_\mu^2\ell=-\mu^{-2}(1+p^2Z^2/D^2),\qquad \partial_\mu\partial_p\ell=\mu^{-1}Z/D^2,\qquad \partial_p^2\ell=-(Z-1)^2/D^2 .
+\partial_\mu^2\ell=-\mu^{-2}(1+\omega^2Z^2/D^2),\qquad \partial_\mu\partial_\omega\ell=\mu^{-1}Z/D^2,\qquad \partial_\omega^2\ell=-(Z-1)^2/D^2 .
 \]
-Since $D=p(a+Z)$, for any $g$ we have $\E[g(Z)/D^2]=p^{-1}\int_0^\infty g(z)e^{-z}(a+z)^{-1}dz$. Using $\int_0^\infty e^{-z}(a+z)^{-1}dz=J$, $\int_0^\infty ze^{-z}(a+z)^{-1}dz=1-aJ$ and $\int_0^\infty z^2e^{-z}(a+z)^{-1}dz=1-a+a^2J$, and noting $1+a=1/p$, we obtain \eqref{eq:fisher}. For $0<p<1$ the model is regular, and asymptotic normality of $(\hat\mu,\hat p)$ and the delta method for $\xi=1/\mu$ give the variance stated. Finally, $[I^{-1}]_{11}\mu^2$ depends on $p$ only, since $I_{11}\propto\mu^{-2}$, $I_{12}\propto\mu^{-1}$ and $I_{22}$ is free of $\mu$.
+Since $D=\omega(a+Z)$, for any $g$ we have $\E[g(Z)/D^2]=\omega^{-1}\int_0^\infty g(z)e^{-z}(a+z)^{-1}dz$. Using $\int_0^\infty e^{-z}(a+z)^{-1}dz=J$, $\int_0^\infty ze^{-z}(a+z)^{-1}dz=1-aJ$ and $\int_0^\infty z^2e^{-z}(a+z)^{-1}dz=1-a+a^2J$, and noting $1+a=1/\omega$, we obtain \eqref{eq:fisher}. For $0<\omega<1$ the model is regular, and asymptotic normality of $(\hat\mu,\hat \omega)$ and the delta method for $\xi=1/\mu$ give the variance stated. Finally, $[I^{-1}]_{11}\mu^2$ depends on $\omega$ only, since $I_{11}\propto\mu^{-2}$, $I_{12}\propto\mu^{-1}$ and $I_{22}$ is free of $\mu$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:risk}]
-(a) With $r=y/u$, $\Pi_u(d)=\int_d^\infty\Pr(Y>y\mid Y>u)\,dy=u\int_a^\infty r^{-\mu}(1+p\mu\log r)\,dr$. For $\mu>1$, $\int_a^\infty r^{-\mu}dr=a^{1-\mu}/(\mu-1)$, and integration by parts gives
+(a) With $r=y/u$, $\Pi_u(d)=\int_d^\infty\Pr(Y>y\mid Y>u)\,dy=u\int_a^\infty r^{-\mu}(1+\omega\mu\log r)\,dr$. For $\mu>1$, $\int_a^\infty r^{-\mu}dr=a^{1-\mu}/(\mu-1)$, and integration by parts gives
 \[
 \int_a^\infty r^{-\mu}\log r\,dr=\frac{a^{1-\mu}\log a}{\mu-1}+\frac{a^{1-\mu}}{(\mu-1)^2},
 \]
-which yields \eqref{eq:stoploss}. (b) $e(d)=\Pi_u(d)/\Pr(Y>d\mid Y>u)$, and dividing \eqref{eq:stoploss} by $a^{-\mu}(1+p\mu\log a)$ gives \eqref{eq:meanexcess}. (c) Since $\Pr(Y>y)=\pi_u\Pr(Y>y\mid Y>u)$ for $y\ge u$, the VaR equation follows. Then $\mathrm{ES}_q=v_q+\E[(Y-v_q)_+]/(1-q)$ for a continuous distribution, and $\E[(Y-v_q)_+]=\pi_u\Pi_u(v_q)$. (d) $\E[\min\{(Y-d)_+,L\}]=\E[(Y-d)_+]-\E[(Y-d-L)_+]$, and both terms equal $\pi_u\Pi_u(\cdot)$ for retentions at or above $u$.
+which yields \eqref{eq:stoploss}. (b) $e(d)=\Pi_u(d)/\Pr(Y>d\mid Y>u)$, and dividing \eqref{eq:stoploss} by $a^{-\mu}(1+\omega\mu\log a)$ gives \eqref{eq:meanexcess}. (c) Since $\Pr(Y>y)=\pi_u\Pr(Y>y\mid Y>u)$ for $y\ge u$, the VaR equation follows. Then $\mathrm{ES}_q=v_q+\E[(Y-v_q)_+]/(1-q)$ for a continuous distribution, and $\E[(Y-v_q)_+]=\pi_u\Pi_u(v_q)$. (d) $\E[\min\{(Y-d)_+,L\}]=\E[(Y-d)_+]-\E[(Y-d-L)_+]$, and both terms equal $\pi_u\Pi_u(\cdot)$ for retentions at or above $u$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:singular}]
-Use the asymptotic series $J=e^aE_1(a)=\sum_{j\ge0}(-1)^jj!\,a^{-j-1}$ as $a\to\infty$, with $1/a=p/(1-p)=\sum_{i\ge1}p^i$. Collecting powers of $p$ gives $J=p+p^3-2p^4+9p^5+O(p^6)$. Hence
+Use the asymptotic series $J=e^aE_1(a)=\sum_{j\ge0}(-1)^jj!\,a^{-j-1}$ as $a\to\infty$, with $1/a=\omega/(1-\omega)=\sum_{i\ge1}\omega^i$. Collecting powers of $\omega$ gives $J=\omega+\omega^3-2\omega^4+9\omega^5+O(\omega^6)$. Hence
 \[
-\mu^2I_{11}=1+2p^2+O(p^3),\qquad \mu I_{12}=-(1-p+3p^2)+O(p^3),\qquad I_{22}=1-2p+9p^2+O(p^3),
+\mu^2I_{11}=1+2\omega^2+O(\omega^3),\quad \mu I_{12}=-(1-\omega+3\omega^2)+O(\omega^3),\quad I_{22}=1-2\omega+9\omega^2+O(\omega^3),
 \]
-and $\mu^2\det I=(1+2p^2)(1-2p+9p^2)-(1-p+3p^2)^2+O(p^3)=4p^2+O(p^3)$. Then $\sigma^2_\xi/\xi^2=\mu^2[I^{-1}]_{11}=I_{22}/(\mu^2\det I)=\{4p^2\}^{-1}\{1+O(p)\}$. The scores at $p=0$ are $\partial_\mu\ell=\mu^{-1}-E$ and $\partial_p\ell=\mu E-1$, which are collinear. We confirmed the expansion numerically in 60-digit arithmetic.
+and $\mu^2\det I=(1+2\omega^2)(1-2\omega+9\omega^2)-(1-\omega+3\omega^2)^2+O(\omega^3)=4\omega^2+O(\omega^3)$. Then $\sigma^2_\xi/\xi^2=\mu^2[I^{-1}]_{11}=I_{22}/(\mu^2\det I)=\{4\omega^2\}^{-1}\{1+O(\omega)\}$. The scores at $\omega=0$ are $\partial_\mu\ell=\mu^{-1}-E$ and $\partial_\omega\ell=\mu E-1$, which are collinear. We confirmed the expansion numerically in 60-digit arithmetic.
 \end{proof}
 
 \section{Computational details}\label{app:computing}
 
-For the Exp-Exp sub-family we use $\theta=e^{a}$, $\tau=e^{b}$ and $w=-\theta/\tau+(1+\theta/\tau)\,\mathrm{expit}(c)$, which maps $\mathbb R^3$ onto the full parameter range of Proposition~\ref{prop:ph2}. The log-likelihood is $-\theta\sum_jE_j+\sum_j\log\{(1-w)\theta+w(\theta+\tau)e^{-\tau E_j}\}$. For Exp-Erlang we use $\mu=e^{a}$ and $p=\mathrm{expit}(c)$. Both likelihoods are maximised by L-BFGS-B with analytic gradients from 18 (Exp-Exp) and 9 (Exp-Erlang) starting values centred at the Hill estimate. The GPD is fitted by Nelder--Mead from three starting values. One replication with ten thresholds takes about one second at $n=2000$ on a single core.
+For the Exp-Exp sub-family we use $\theta=e^{a}$, $\tau=e^{b}$ and $w=-\theta/\tau+(1+\theta/\tau)\,\mathrm{expit}(c)$, which maps $\mathbb R^3$ onto the full parameter range of Proposition~\ref{prop:ph2}. The log-likelihood is $-\theta\sum_jE_j+\sum_j\log\{(1-w)\theta+w(\theta+\tau)e^{-\tau E_j}\}$. For Exp-Erlang we use $\mu=e^{a}$ and $\omega=\mathrm{expit}(c)$. Both likelihoods are maximised by L-BFGS-B with analytic gradients from 18 (Exp-Exp) and 9 (Exp-Erlang) starting values centred at the Hill estimate. The GPD is fitted by Nelder--Mead from three starting values. One replication with ten thresholds takes about one second at $n=2000$ on a single core.
 
 \section{Data-generating processes of the simulation study}\label{app:dgp}
 
@@ -591,7 +591,7 @@ Table~\ref{tab:dgp} lists the DGPs of Section~\ref{sec:design}. All have tail in
 \toprule
 DGP & $\bF(y)$ & Support & PH$_2$ class & $\alpha$ & $\xi$ & $\rho$ & $\rho/\alpha$ \\
 \midrule
-PH$_2$-Erlang & $y^{-2}(1+\log y)$ & $y\ge1$ & Exp-Erlang, $\mu=2$, $p=0.5$ & 2 & 0.5 & $0$ & $0$ \\
+PH$_2$-Erlang & $y^{-2}(1+\log y)$ & $y\ge1$ & Exp-Erlang, $\mu=2$, $\omega=0.5$ & 2 & 0.5 & $0$ & $0$ \\
 Loggamma & $\Gamma(1.5,\,2\log y)/\Gamma(1.5)$ & $y\ge1$ & no & 2 & 0.5 & $0$ & $0$ \\
 Burr & $(1+y^{0.5})^{-4}$ & $y\ge0$ & no & 2 & 0.5 & $-0.5$ & $-0.25$ \\
 Two-Pareto & $0.3\,y^{-2}+0.7\,y^{-2.5}$ & $y\ge1$ & Exp-Exp, $\theta=2$, $\tau=0.5$, $w=0.7$ & 2 & 0.5 & $-0.5$ & $-0.25$ \\
