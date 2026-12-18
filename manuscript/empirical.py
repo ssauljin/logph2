@@ -6,8 +6,9 @@ usage:  python3 empirical.py LOSSES.csv [COLUMN] [OUTPREFIX]
   OUTPREFIX   prefix for the output figure/table (default: figures/empirical)
 
 Produces OUTPREFIX.png (xi-hat and VaR_0.995 against k, with a 95% profile-likelihood band
-for the Exp+Erlang PH2 fit) and OUTPREFIX.csv (all estimates, p-hat, the AIC sub-family
-choice, VaR at 0.995 and 0.999), and prints stability summaries over threshold windows.
+for the Exp+Erlang PH2 fit) and OUTPREFIX.csv (all estimates, kappa-hat (the fitted Erlang
+weight), the AIC sub-family choice, VaR at 0.995 and 0.999), and prints stability summaries
+over threshold windows.
 Use the min-shift (--shift) only when the support of the losses starts away from zero.
 """
 import os, sys
@@ -50,12 +51,12 @@ def main():
         aG, xiG, qfG = fit_gpd(ex - u)
         f = fit_ph2_both(x)
         thA, rhoA, nllA, sA = f["A"]
-        muB, pB = fitB(x)                       # Exp+Erlang MLE (mu, p)
-        nllB = nll_B((np.log(muB), np.log(pB / (1 - pB)) if 0 < pB < 1 else -30.0), x)
+        muB, kappaB = fitB(x)                   # Exp+Erlang MLE (mu, kappa)
+        nllB = nll_B((np.log(muB), np.log(kappaB / (1 - kappaB)) if 0 < kappaB < 1 else -30.0), x)
         nllB = min(nllB, f["B"][2])
-        sB = lambda t, mu=muB, p=pB: np.exp(-mu * t) * (1 + p * mu * t)
+        sB = lambda t, mu=muB, kap=kappaB: np.exp(-mu * t) * (1 + kap * mu * t)
         lo, hi = profile_ci_xi(x, muB)
-        row = dict(k=k, u=u, xi_hill=xiH, xi_gpd=xiG, xi_ph2_EE=1 / muB, p_hat=pB,
+        row = dict(k=k, u=u, xi_hill=xiH, xi_gpd=xiG, xi_ph2_EE=1 / muB, kappa_hat=kappaB,
                    xi_ph2_EE_lo=lo, xi_ph2_EE_hi=hi, xi_ph2_A=1 / thA, rho_A=rhoA,
                    aic_picks_rho0=2 * nllB + 4 <= 2 * nllA + 6)
         for lev in levels:
@@ -102,7 +103,7 @@ def main():
                   "var999_hill", "var999_gpd", "var999_ph2_EE"):
             print(f"   {c:15s} min {w[c].min():8.3f}  max {w[c].max():8.3f}  sd {w[c].std():7.3f}")
     print(f"AIC selects rho = 0 at {df.aic_picks_rho0.mean():.0%} of thresholds; "
-          f"p-hat = 0 (Hill) at {(df.p_hat < 1e-3).mean():.0%}")
+          f"kappa-hat = 0 (Hill) at {(df.kappa_hat < 1e-3).mean():.0%}")
 
 
 if __name__ == "__main__":

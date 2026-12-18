@@ -13,7 +13,7 @@ os.makedirs(OUT, exist_ok=True)
 
 DGP_LABEL = {
     "PH2-Erlang": r"PH$_2$-Erlang", "Loggamma": "Loggamma", "Burr": "Burr",
-    "Two-Pareto": "Two-Pareto", "GPD": "GPD", "GPD-loc5": r"GPD, $\mu=5$", "Frechet": r"Fr\'echet",
+    "Two-Pareto": "Two-Pareto", "GPD": "GPD", "GPD-loc5": r"GPD, location 5", "Frechet": r"Fr\'echet",
 }
 RHO = {"PH2-Erlang": "0", "Loggamma": "0", "Burr": "-0.5", "Two-Pareto": "-0.5",
        "GPD": "-1", "GPD-loc5": "-1", "Frechet": "-2"}
@@ -107,7 +107,7 @@ def share_table():
             row += [f"{tab.loc[d, k]:.2f}" if d in tab.index else "--" for k in ks]
         lines.append(" & ".join(row) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}", r"\par\smallskip",
-              r"\parbox{\linewidth}{\footnotesize The GPD with location $\mu=5$ was included only "
+              r"\parbox{\linewidth}{\footnotesize The GPD with location 5 was included only "
               r"in the $n=10\,000$ study. Fits are on the unshifted log-excesses.}",
               r"\end{table}"]
     open(os.path.join(OUT, "tab_share.tex"), "w").write("\n".join(lines) + "\n")
@@ -166,15 +166,15 @@ def infl_table():
     import sys
     sys.path.insert(0, SIM)
     from fisher_B import avar_xi
-    ps = [0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9]
-    vals = [avar_xi(1.0, p) for p in ps]  # avar/xi^2 is free of mu; mu = 1 gives xi = 1
+    kappas = [0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9]
+    vals = [avar_xi(1.0, kap) for kap in kappas]  # avar/xi^2 is free of mu; mu = 1 gives xi = 1
     lines = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
              r"\caption{Asymptotic variance of the Exp+Erlang MLE $\hat\xi$, relative to $\xi^2$ "
              r"(the asymptotic variance of the Hill estimator under an exact Pareto tail), "
-             r"as a function of the Erlang weight $p$.}", r"\label{tab:infl}",
-             r"\begin{tabular}{l" + "r" * len(ps) + "}", r"\toprule",
-             r"$p$ & " + " & ".join(f"{p:.2f}" for p in ps) + r" \\", r"\midrule",
-             r"$\sigma^2_\xi(p)/\xi^2$ & " + " & ".join(f"{v:.2f}" for v in vals) + r" \\",
+             r"as a function of the Erlang weight $\kappa$.}", r"\label{tab:infl}",
+             r"\begin{tabular}{l" + "r" * len(kappas) + "}", r"\toprule",
+             r"$\kappa$ & " + " & ".join(f"{kap:.2f}" for kap in kappas) + r" \\", r"\midrule",
+             r"$\sigma^2_\xi(\kappa)/\xi^2$ & " + " & ".join(f"{v:.2f}" for v in vals) + r" \\",
              r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     open(os.path.join(OUT, "tab_infl.tex"), "w").write("\n".join(lines) + "\n")
 
@@ -196,20 +196,20 @@ def cov_table():
              r"\caption{Empirical coverage (mean width) of nominal 95\% intervals for $\xi=0.5$, "
              r"$n=2000$, $R=500$.}", r"\label{tab:cov}",
              r"\begin{tabular}{lrlllr}", r"\toprule",
-             r"DGP & $k$ & Wald, E+E & Profile, E+E & Hill & $\Pr(\hat p<0.01)$ \\", r"\midrule"]
+             r"DGP & $k$ & Wald, E+E & Profile, E+E & Hill & $\Pr(\hat\kappa<0.01)$ \\", r"\midrule"]
     last = None
-    for d, k, cW, wW, cP, wP, cH, wH, pb in rows:
+    for d, k, cW, wW, cP, wP, cH, wH, kb in rows:
         if last is not None and d != last:
             lines.append(r"\midrule")
         lines.append(" & ".join([DGP_LABEL[d] if d != last else "", k,
                                  f"{float(cW):.3f} ({float(wW):.3f})",
                                  f"{float(cP):.3f} ({float(wP):.3f})",
-                                 f"{float(cH):.3f} ({float(wH):.3f})", f"{float(pb):.2f}"]) + r" \\")
+                                 f"{float(cH):.3f} ({float(wH):.3f})", f"{float(kb):.2f}"]) + r" \\")
         last = d
     lines += [r"\bottomrule", r"\end{tabular}", r"\par\smallskip",
               r"\parbox{\linewidth}{\footnotesize Wald intervals whose width exceeds 10, or whose estimated "
-              r"information is numerically singular (near $\hat p=0$), are treated as uninformative: width 10, "
-              r"counted as covering. Last column: proportion of fits with $\hat p<0.01$.}",
+              r"information is numerically singular (near $\hat\kappa=0$), are treated as uninformative: width 10, "
+              r"counted as covering. Last column: proportion of fits with $\hat\kappa<0.01$.}",
               r"\end{table}"]
     open(os.path.join(OUT, "tab_cov.tex"), "w").write("\n".join(lines) + "\n")
 
@@ -234,9 +234,10 @@ def danish_tables():
              r" & & \multicolumn{4}{c}{$\hat\xi$} & \multicolumn{3}{c}{$\widehat{\mathrm{VaR}}_{0.995}$} "
              r"& \multicolumn{3}{c}{$\widehat{\mathrm{VaR}}_{0.999}$} \\",
              r"\cmidrule(lr){3-6} \cmidrule(lr){7-9} \cmidrule(lr){10-12}",
-             r"$k$ & $u$ & Hill & GPD & E+E (95\% profile CI) & $\hat p$ & Hill & GPD & E+E "
+             r"$k$ & $u$ & Hill & GPD & E+E (95\% profile CI) & $\hat\kappa$ & Hill & GPD & E+E "
              r"& Hill & GPD & E+E \\", r"\midrule"]
     for _, r in sel.iterrows():
+        # the CSV column is still named p_hat (written by empirical.py); it holds the fitted kappa
         lines.append(" & ".join([
             f"{int(r.k)}", f"{r.u:.2f}", f"{r.xi_hill:.3f}", f"{r.xi_gpd:.3f}",
             f"{r.xi_ph2_EE:.3f} ({r.xi_ph2_EE_lo:.3f}, {r.xi_ph2_EE_hi:.3f})", f"{r.p_hat:.2f}",
@@ -244,7 +245,7 @@ def danish_tables():
             f"{r.var999_hill:.1f}", f"{r.var999_gpd:.1f}", f"{r.var999_ph2_EE:.1f}"]) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}", r"\par\smallskip",
               r"\parbox{\linewidth}{\footnotesize Empirical quantiles: 99.5\%: 34.8; 99.9\%: 131.6. "
-              r"$\hat p$ is the fitted Erlang weight of the E+E model; $\hat p\approx 0$ means that "
+              r"$\hat\kappa$ is the fitted Erlang weight of the E+E model; $\hat\kappa\approx 0$ means that "
               r"E+E coincides with the Hill estimator.}", r"\end{table}"]
     open(os.path.join(OUT, "tab_danish.tex"), "w").write("\n".join(lines) + "\n")
 
