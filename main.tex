@@ -117,7 +117,15 @@ $\bF$ is second-order regularly varying with first-order index $-\alpha$ and sec
 where the right-hand side is read as $x^{-\alpha}\log x$ when $\rho=0$. Then $|A|\in RV_{\rho}$.
 \end{definition}
 
-We use the tail-function scale for $\rho$ throughout. If $\bF\in 2RV_{-\alpha,\rho}$, then the tail quantile function $U(t)=F^{\leftarrow}(1-1/t)$ is second-order regularly varying with first-order index $\xi$ and second-order parameter $\rho/\alpha$ where $F^{\leftarrow}(q)=\inf\{y: F(y)\ge q\}$ denotes the generalised inverse (quantile function) of $F$; the latter is the scale on which $\rho$ is usually reported in the statistics literature \citep{DeHaanFerreira2006}. The parameter $\rho$ governs the bias of tail index estimators: for the Hill estimator based on the $k$ largest observations, the asymptotic bias is proportional to $A(n/k)$-type terms, which decay only logarithmically when $\rho=0$ \citep{Drees2000,Beirlant2004}.
+\begin{remark}[Tail-function and quantile scales for $\rho$]\label{rem:rhoscale}
+Definition~\ref{def:2rv} measures $\rho$ on the tail-function scale, through $\bF(tx)/\bF(t)$, and we use this scale throughout the paper. Much of the extreme value literature \citep{DeHaanFerreira2006,GomesGuillou2015} instead defines the second-order parameter through the tail quantile function $U(t)=F^{\leftarrow}(1-1/t)$, where $F^{\leftarrow}(q)=\inf\{y: F(y)\ge q\}$ is the generalised inverse of $F$: $U\in 2RV_{\xi,\rho^*}$ if
+\[
+\lim_{t\to\infty}\frac{U(tx)/U(t)-x^{\xi}}{A^*(t)}=x^{\xi}\,\frac{x^{\rho^*}-1}{\rho^*},\qquad x>0.
+\]
+If $\bF\in 2RV_{-\alpha,\rho}$, then $U\in 2RV_{\xi,\rho^*}$ with $\rho^*=\rho/\alpha=\xi\rho$. The two scales therefore give different values for the same distribution. For example, the GPD with $\xi>0$ has $\rho=-1$ in our notation, whatever the values of $\xi$ and $\sigma$, but $\rho^*=-\xi$ on the quantile scale, which is the value usually quoted; the Fr\'echet law with index $\alpha$ has $\rho=-\alpha$ but $\rho^*=-1$; and the class of \citet{Hall1982}, $\bF(y)=Cy^{-\alpha}\{1+Dy^{-\beta}+o(y^{-\beta})\}$ with $\beta>0$, has $\rho=-\beta$ and $\rho^*=-\beta/\alpha$. Some authors also report the second-order parameter with a positive sign, such as $\beta$ here. Values of $\rho$ taken from other work should therefore be converted before they are compared with ours. The case $\rho=0$ is the same on both scales, so the distinction between $\rho=0$ and $\rho<0$, which is central to this paper, does not depend on the convention.
+\end{remark}
+
+The parameter $\rho$ governs the bias of tail index estimators: for the Hill estimator based on the $k$ largest observations, the asymptotic bias is proportional to $A(n/k)$-type terms, which decay only logarithmically when $\rho=0$ \citep{Drees2000,Beirlant2004}.
 
 \subsection{The Hill estimator and the POT method}
 
@@ -579,7 +587,7 @@ For the Exp-Exp sub-family we use $\theta=e^{a}$, $\tau=e^{b}$ and $w=-\theta/\t
 
 \section{Data-generating processes of the simulation study}\label{app:dgp}
 
-Table~\ref{tab:dgp} lists the DGPs of Section~\ref{sec:design}, with the survival function written in terms of the extreme value index $\xi=1/\alpha$ and the second-order parameter $\rho\le0$ on the tail-function scale of Definition~\ref{def:2rv}.
+Table~\ref{tab:dgp} lists the DGPs of Section~\ref{sec:design}, with the survival function written in terms of the extreme value index $\xi=1/\alpha$ and the second-order parameter $\rho\le0$ on the tail-function scale of Definition~\ref{def:2rv} (see Remark~\ref{rem:rhoscale} for the quantile scale).
 
 \begin{table}[ht]
 \centering
