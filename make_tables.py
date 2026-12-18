@@ -1,13 +1,13 @@
-"""Generate the LaTeX tables of the manuscript from the simulation outputs in ../sim.
+"""Generate the LaTeX tables of the manuscript from the simulation outputs in sim/.
 
-usage (from manuscript/):  python3 make_tables.py
+usage (from the repository root):  python3 make_tables.py
 Writes tables/*.tex. Every number in the simulation tables comes from these CSV files.
 """
 import os, re
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SIM = os.path.join(HERE, "..", "sim")
+SIM = os.path.join(HERE, "sim")
 OUT = os.path.join(HERE, "tables")
 os.makedirs(OUT, exist_ok=True)
 

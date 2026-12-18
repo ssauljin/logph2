@@ -6,7 +6,7 @@ usage:  python3 empirical_risk.py LOSSES.csv COLUMN YEARS [OUTPREFIX]
 
 For each threshold (k largest observations) fits the Pareto (Hill), GPD and Exp-Erlang PH2
 tails and computes ES_0.995, ES_0.999 and the expected annual loss in three XL layers
-(closed forms in ../sim/riskmeasures.py). Writes OUTPREFIX.csv (all thresholds),
+(closed forms in sim/riskmeasures.py). Writes OUTPREFIX.csv (all thresholds),
 OUTPREFIX_ci.csv (95% profile-likelihood intervals at selected thresholds) and OUTPREFIX.png.
 """
 import os, sys
@@ -17,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "sim"))
+sys.path.insert(0, os.path.join(HERE, "sim"))
 from riskmeasures import fit_all, measure, profile_ci  # noqa: E402
 
 LAYERS = [(20.0, 30.0), (50.0, 50.0), (100.0, 100.0)]   # (retention d, limit L): "L xs d"

@@ -18,7 +18,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "sim"))
+sys.path.insert(0, os.path.join(HERE, "sim"))
 from ph2sim import fit_gpd, fit_ph2_both, ph2_quantile  # noqa: E402
 from fisher_B import profile_ci_xi, fitB, nll as nll_B  # noqa: E402
 
