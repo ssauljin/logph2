@@ -1,4 +1,4 @@
-"""Empirical illustration: Hill, GPD and Exp+Erlang PH2 tail-index estimates over thresholds.
+"""Empirical illustration: Hill, GPD and Exp-Erlang PH2 tail-index estimates over thresholds.
 
 usage:  python3 empirical.py LOSSES.csv [COLUMN] [OUTPREFIX]
   LOSSES.csv  a CSV file with one column of positive losses (header optional)
@@ -6,7 +6,7 @@ usage:  python3 empirical.py LOSSES.csv [COLUMN] [OUTPREFIX]
   OUTPREFIX   prefix for the output figure/table (default: figures/empirical)
 
 Produces OUTPREFIX.png (xi-hat and VaR_0.995 against k, with a 95% profile-likelihood band
-for the Exp+Erlang PH2 fit) and OUTPREFIX.csv (all estimates, p-hat, the AIC sub-family
+for the Exp-Erlang PH2 fit) and OUTPREFIX.csv (all estimates, p-hat, the AIC sub-family
 choice, VaR at 0.995 and 0.999), and prints stability summaries over threshold windows.
 Use the min-shift (--shift) only when the support of the losses starts away from zero.
 """
@@ -50,7 +50,7 @@ def main():
         aG, xiG, qfG = fit_gpd(ex - u)
         f = fit_ph2_both(x)
         thA, rhoA, nllA, sA = f["A"]
-        muB, pB = fitB(x)                       # Exp+Erlang MLE (mu, p)
+        muB, pB = fitB(x)                       # Exp-Erlang MLE (mu, p)
         nllB = nll_B((np.log(muB), np.log(pB / (1 - pB)) if 0 < pB < 1 else -30.0), x)
         nllB = min(nllB, f["B"][2])
         sB = lambda t, mu=muB, p=pB: np.exp(-mu * t) * (1 + p * mu * t)
@@ -71,10 +71,10 @@ def main():
     fig, axs = plt.subplots(1, 2, figsize=(12, 4.2))
     ax = axs[0]
     ax.fill_between(df.k, df.xi_ph2_EE_lo, df.xi_ph2_EE_hi, color="#1baf7a", alpha=0.18,
-                    label="PH$_2$ Exp+Erlang, 95% profile CI")
+                    label="PH$_2$ Exp-Erlang, 95% profile CI")
     ax.plot(df.k, df.xi_hill, "--s", ms=4, color="#2a78d6", label="Hill")
     ax.plot(df.k, df.xi_gpd, "-.^", ms=4, color="#eb6834", label="GPD")
-    ax.plot(df.k, df.xi_ph2_EE, "-o", ms=4, color="#1baf7a", label="PH$_2$ Exp+Erlang")
+    ax.plot(df.k, df.xi_ph2_EE, "-o", ms=4, color="#1baf7a", label="PH$_2$ Exp-Erlang")
     ax.set_ylabel(r"$\hat\xi = 1/\hat\alpha$")
     ax.legend(frameon=False, fontsize=9)
     ax = axs[1]
@@ -82,7 +82,7 @@ def main():
     ax.axhline(emp, color="#888", lw=1, label="empirical 99.5% quantile")
     ax.plot(df.k, df.var995_hill, "--s", ms=4, color="#2a78d6", label="Hill (Weissman)")
     ax.plot(df.k, df.var995_gpd, "-.^", ms=4, color="#eb6834", label="GPD")
-    ax.plot(df.k, df.var995_ph2_EE, "-o", ms=4, color="#1baf7a", label="PH$_2$ Exp+Erlang")
+    ax.plot(df.k, df.var995_ph2_EE, "-o", ms=4, color="#1baf7a", label="PH$_2$ Exp-Erlang")
     ax.set_ylabel(r"$\widehat{\mathrm{VaR}}_{0.995}$")
     ax.legend(frameon=False, fontsize=9)
     for ax in axs:

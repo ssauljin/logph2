@@ -24,11 +24,12 @@ def fmt(v, bold=False):
     return rf"\textbf{{{s}}}" if bold else s
 
 
-def rmse_table(tab, methods, labels, stat_cols, stat_labels, caption, label, fname, note=""):
+def rmse_table(tab, methods, labels, stat_cols, stat_labels, caption, label, fname, note="",
+               colsep="4pt"):
     """Rows = DGPs; for each statistic, one column per method; row minimum in bold."""
     dists = [d for d in DGP_LABEL if d in set(tab.dist)]
     ncol = len(methods) * len(stat_cols)
-    lines = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
+    lines = [r"\begin{table}[t]", r"\centering", r"\footnotesize", rf"\setlength{{\tabcolsep}}{{{colsep}}}",
              rf"\caption{{{caption}}}", rf"\label{{{label}}}",
              r"\begin{tabular}{ll" + "r" * ncol + "}", r"\toprule"]
     head1 = r" & & " + " & ".join(
@@ -55,8 +56,8 @@ T2 = pd.read_csv(os.path.join(SIM, "summary_table.csv"))
 T10 = pd.read_csv(os.path.join(SIM, "n10000", "summary_table.csv"))
 
 M4 = ["Hill", "GPD", "PH2-B only", "PH2-AIC"]
-L4 = ["Hill", "GPD", "E+E", "AIC"]
-note = (r"E+E: PH$_2$ Exp+Erlang ($\rho=0$) sub-model; AIC: PH$_2$ with the sub-family chosen by AIC. "
+L4 = ["Hill", "GPD", "Exp-Erlang", "AIC"]
+note = (r"Exp-Erlang: the $\rho=0$ sub-model of PH$_2$; AIC: PH$_2$ with the sub-family chosen by AIC. "
         r"``Best'' is the smallest RMSE over the threshold grid (oracle threshold); ``worst'' is the "
         r"largest RMSE over the grid, a measure of sensitivity to the threshold choice. "
         r"The smallest value in each row and block is in bold.")
@@ -70,14 +71,14 @@ rmse_table(T2, M4, L4, ["q_best", "q_worst"], ["Best $k$", "Worst $k$"],
            r"Log-ratio errors are truncated at $\pm 3$ before averaging. " + note.split(". ", 1)[1])
 
 M5 = ["Hill", "GPD", "PH2-B only", "PH2-B only (shift)", "PH2-AIC"]
-L5 = ["Hill", "GPD", "E+E", "E+E$_s$", "AIC"]
+L5 = ["Hill", "GPD", "Exp-Erlang", "Exp-Erlang$_s$", "AIC"]
 rmse_table(T10, M5, L5, ["xi_best", "xi_worst"], ["Best $k$", "Worst $k$"],
            r"RMSE of $\hat\xi$ over $k\in\{250,\dots,5000\}$, $n=10\,000$, $R=500$.",
            "tab:xi10000", "tab_xi_n10000.tex",
-           r"E+E$_s$: Exp+Erlang sub-model fitted to the min-shifted log-excesses "
+           r"Exp-Erlang$_s$: Exp-Erlang sub-model fitted to the min-shifted log-excesses "
            r"$\log\{(Y-m)/(u-m)\}$, $m=\min_i Y_i$. For Loggamma and Two-Pareto the small best-$k$ "
-           r"value of E+E$_s$ occurs where its bias changes sign and should not be read as a uniform "
-           r"advantage. " + note)
+           r"value of Exp-Erlang$_s$ occurs where its bias changes sign and should not be read as a uniform "
+           r"advantage. " + note, colsep="2.5pt")
 rmse_table(T10, M5, L5, ["q_best", "q_worst"], ["Best $k$", "Worst $k$"],
            r"RMSE of $\log(\widehat{\mathrm{VaR}}_{0.9999}/\mathrm{VaR}_{0.9999})$ over "
            r"$k\in\{250,\dots,5000\}$, $n=10\,000$, $R=500$.",
@@ -92,8 +93,8 @@ def share_table():
     b10 = pd.read_csv(os.path.join(SIM, "n10000", "ph2_share_rho0_BIC.csv"), index_col=0)
     k2, k10 = ["100", "400", "1000"], ["500", "2000", "5000"]
     lines = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
-             r"\caption{Proportion of samples in which the $\rho=0$ (Exp+Erlang) sub-family is "
-             r"selected over the two-exponential sub-family ($\rho<0$).}",
+             r"\caption{Proportion of samples in which the $\rho=0$ (Exp-Erlang) sub-family is "
+             r"selected over the Exp-Exp sub-family ($\rho<0$).}",
              r"\label{tab:share}", r"\begin{tabular}{llrrrrrrrrrrrr}", r"\toprule",
              r" & & \multicolumn{6}{c}{$n=2000$, $k=$} & \multicolumn{6}{c}{$n=10\,000$, $k=$} \\",
              r"\cmidrule(lr){3-8} \cmidrule(lr){9-14}",
@@ -139,8 +140,8 @@ def cond_table():
                 for r in rows]
     lines = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
              r"\caption{RMSE of $\hat\xi$ for the AIC-selected PH$_2$ fit, split by the selected "
-             r"sub-family, and median $\hat\rho=-\hat\tau$ among fits selecting the two-exponential "
-             r"sub-family.}", r"\label{tab:cond}",
+             r"sub-family, and median $\hat\rho=-\hat\tau$ among fits selecting the Exp-Exp "
+             r"sub-family. Columns headed $\rho<0$ refer to fits selecting Exp-Exp, and those headed $\rho=0$ to fits selecting Exp-Erlang.}", r"\label{tab:cond}",
              r"\begin{tabular}{rlrrrrrr}", r"\toprule",
              r"$n$ & DGP ($\rho$) & $k$ & \#$\rho<0$ & \#$\rho=0$ & RMSE, $\rho<0$ "
              r"& RMSE, $\rho=0$ & median $\hat\rho$ \\", r"\midrule"]
@@ -161,7 +162,7 @@ def cond_table():
 cond_table()
 
 
-# ---- variance inflation of the Exp+Erlang MLE (closed-form Fisher information) ----------
+# ---- variance inflation of the Exp-Erlang MLE (closed-form Fisher information) ----------
 def infl_table():
     import sys
     sys.path.insert(0, SIM)
@@ -169,7 +170,7 @@ def infl_table():
     ps = [0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9]
     vals = [avar_xi(1.0, p) for p in ps]  # avar/xi^2 is free of mu; mu = 1 gives xi = 1
     lines = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
-             r"\caption{Asymptotic variance of the Exp+Erlang MLE $\hat\xi$, relative to $\xi^2$ "
+             r"\caption{Asymptotic variance of the Exp-Erlang MLE $\hat\xi$, relative to $\xi^2$ "
              r"(the asymptotic variance of the Hill estimator under an exact Pareto tail), "
              r"as a function of the Erlang weight $p$.}", r"\label{tab:infl}",
              r"\begin{tabular}{l" + "r" * len(ps) + "}", r"\toprule",
@@ -196,7 +197,7 @@ def cov_table():
              r"\caption{Empirical coverage (mean width) of nominal 95\% intervals for $\xi=0.5$, "
              r"$n=2000$, $R=500$.}", r"\label{tab:cov}",
              r"\begin{tabular}{lrlllr}", r"\toprule",
-             r"DGP & $k$ & Wald, E+E & Profile, E+E & Hill & $\Pr(\hat p<0.01)$ \\", r"\midrule"]
+             r"DGP & $k$ & Wald, Exp-Erlang & Profile, Exp-Erlang & Hill & $\Pr(\hat p<0.01)$ \\", r"\midrule"]
     last = None
     for d, k, cW, wW, cP, wP, cH, wH, pb in rows:
         if last is not None and d != last:
@@ -227,15 +228,15 @@ def danish_tables():
     n = 2167
     pick = [56, 109, 246, 482, 1084]
     sel = d[d.k.isin(pick)]
-    lines = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
+    lines = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{2.5pt}",
              r"\caption{Danish fire losses: tail index and VaR estimates at selected thresholds "
              r"($n=2167$, losses in millions of DKK).}", r"\label{tab:danish}",
              r"\begin{tabular}{rrrrlrrrrrrr}", r"\toprule",
              r" & & \multicolumn{4}{c}{$\hat\xi$} & \multicolumn{3}{c}{$\widehat{\mathrm{VaR}}_{0.995}$} "
              r"& \multicolumn{3}{c}{$\widehat{\mathrm{VaR}}_{0.999}$} \\",
              r"\cmidrule(lr){3-6} \cmidrule(lr){7-9} \cmidrule(lr){10-12}",
-             r"$k$ & $u$ & Hill & GPD & E+E (95\% profile CI) & $\hat p$ & Hill & GPD & E+E "
-             r"& Hill & GPD & E+E \\", r"\midrule"]
+             r"$k$ & $u$ & Hill & GPD & Exp-Erlang (95\% profile CI) & $\hat p$ & Hill & GPD & Exp-Erlang "
+             r"& Hill & GPD & Exp-Erlang \\", r"\midrule"]
     for _, r in sel.iterrows():
         lines.append(" & ".join([
             f"{int(r.k)}", f"{r.u:.2f}", f"{r.xi_hill:.3f}", f"{r.xi_gpd:.3f}",
@@ -244,8 +245,8 @@ def danish_tables():
             f"{r.var999_hill:.1f}", f"{r.var999_gpd:.1f}", f"{r.var999_ph2_EE:.1f}"]) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}", r"\par\smallskip",
               r"\parbox{\linewidth}{\footnotesize Empirical quantiles: 99.5\%: 34.8; 99.9\%: 131.6. "
-              r"$\hat p$ is the fitted Erlang weight of the E+E model; $\hat p\approx 0$ means that "
-              r"E+E coincides with the Hill estimator.}", r"\end{table}"]
+              r"$\hat p$ is the fitted Erlang weight of the Exp-Erlang model; $\hat p\approx 0$ means that "
+              r"Exp-Erlang coincides with the Hill estimator.}", r"\end{table}"]
     open(os.path.join(OUT, "tab_danish.tex"), "w").write("\n".join(lines) + "\n")
 
     kmax = int(d.k.max())
@@ -254,7 +255,7 @@ def danish_tables():
             (int(d.k.min()), kmax, rf"all thresholds (${int(d.k.min())}\le k\le {kmax}$)")]
     cols = [("xi", r"$\hat\xi$", "{:.3f}"), ("var995", r"$\widehat{\mathrm{VaR}}_{0.995}$", "{:.2f}"),
             ("var999", r"$\widehat{\mathrm{VaR}}_{0.999}$", "{:.2f}")]
-    meth = [("hill", "Hill"), ("gpd", "GPD"), ("ph2_EE", "E+E")]
+    meth = [("hill", "Hill"), ("gpd", "GPD"), ("ph2_EE", "Exp-Erlang")]
     lines = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
              r"\caption{Danish fire losses: standard deviation of each estimate across the thresholds "
              r"of Figure~\ref{fig:danish} within three threshold windows (smallest value in bold).}",
@@ -282,7 +283,7 @@ print("danish tables:", [f for f in os.listdir(OUT) if "danish" in f])
 MEAS = [("ES995", r"$\mathrm{ES}_{0.995}$"), ("ES999", r"$\mathrm{ES}_{0.999}$"),
         ("30 xs 20", r"Layer 30 xs 20"), ("50 xs 50", r"Layer 50 xs 50"),
         ("100 xs 100", r"Layer 100 xs 100")]
-RMETH = [("Hill", "Hill"), ("GPD", "GPD"), ("E+E", "E+E")]
+RMETH = [("Hill", "Hill"), ("GPD", "GPD"), ("E+E", "Exp-Erlang")]
 
 
 def danish_risk_tables():
@@ -368,7 +369,7 @@ def cov_risk_table():
              r"\caption{Empirical coverage (median width) of 95\% profile-likelihood intervals for "
              r"$\mathrm{VaR}_{0.995}$ and $\mathrm{ES}_{0.995}$, $n=2000$, $R=300$.}", r"\label{tab:covrisk}",
              r"\begin{tabular}{lrlrlll}", r"\toprule",
-             r"DGP & $k$ & Measure & True value & Hill & GPD & E+E \\", r"\midrule"]
+             r"DGP & $k$ & Measure & True value & Hill & GPD & Exp-Erlang \\", r"\midrule"]
     last = None
     for d, k, me, tv, cH, wH, cG, wG, cE, wE in rows:
         if last is not None and d != last:

@@ -4,7 +4,7 @@ usage:  python3 empirical_risk.py LOSSES.csv COLUMN YEARS [OUTPREFIX]
   YEARS      length of the observation period in years (claim frequency = n / YEARS)
   OUTPREFIX  default figures/danish_risk
 
-For each threshold (k largest observations) fits the Pareto (Hill), GPD and Exp+Erlang PH2
+For each threshold (k largest observations) fits the Pareto (Hill), GPD and Exp-Erlang PH2
 tails and computes ES_0.995, ES_0.999 and the expected annual loss in three XL layers
 (closed forms in ../sim/riskmeasures.py). Writes OUTPREFIX.csv (all thresholds),
 OUTPREFIX_ci.csv (95% profile-likelihood intervals at selected thresholds) and OUTPREFIX.png.
@@ -24,7 +24,7 @@ LAYERS = [(20.0, 30.0), (50.0, 50.0), (100.0, 100.0)]   # (retention d, limit L)
 CI_KS = (109, 246, 482)
 METHODS = ("Hill", "GPD", "E+E")
 COL = {"Hill": ("#2a78d6", "--", "s"), "GPD": ("#eb6834", "-.", "^"), "E+E": ("#1baf7a", "-", "o")}
-LABEL = {"Hill": "Hill (Pareto)", "GPD": "GPD", "E+E": "PH$_2$ Exp+Erlang"}
+LABEL = {"Hill": "Hill (Pareto)", "GPD": "GPD", "E+E": "PH$_2$ Exp-Erlang"}
 
 
 def lname(d, L):
