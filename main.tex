@@ -348,7 +348,7 @@ All data-generating processes (DGPs) have tail index $\alpha=2$ ($\xi=0.5$), so 
 \item GPD with location $5$ ($\rho=-1$; only for $n=10\,000$): the case for which \citet{KimKim2015} recommend shifting the data by the sample minimum;
 \item Fr\'echet ($\rho=-2$): $\bF(y)=1-\exp(-y^{-2})$.
 \end{itemize}
-Table~\ref{tab:dgp} in Appendix~\ref{app:dgp} summarises the survival function, the first-order (tail index) parameter and the second-order parameter of each DGP.
+Table~\ref{tab:dgp} in Appendix~\ref{app:dgp} gives the survival function of each DGP in terms of $\xi$ and $\rho$, and indicates whether it belongs to the PH$_2$ class.
 For each DGP we draw $R=500$ samples of size $n=2000$ (as in \citet{KimKim2015}) and of size $n=10\,000$. For each sample and each threshold $u=Y_{n-k:n}$ we fit, to the same $k$ exceedances:
 \begin{itemize}
 \item the Hill estimator with the Weissman quantile;
@@ -579,29 +579,29 @@ For the Exp-Exp sub-family we use $\theta=e^{a}$, $\tau=e^{b}$ and $w=-\theta/\t
 
 \section{Data-generating processes of the simulation study}\label{app:dgp}
 
-Table~\ref{tab:dgp} lists the DGPs of Section~\ref{sec:design}. All have tail index $\alpha=2$, so that they differ only in their second-order behaviour. The second-order parameter $\rho$ is given on the tail-function scale of Definition~\ref{def:2rv}; the corresponding parameter of the tail quantile function is $\rho/\alpha$ (Section~\ref{sec:background}).
+Table~\ref{tab:dgp} lists the DGPs of Section~\ref{sec:design}, with the survival function written in terms of the extreme value index $\xi=1/\alpha$ and the second-order parameter $\rho\le0$ on the tail-function scale of Definition~\ref{def:2rv}.
 
 \begin{table}[ht]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption{Data-generating processes of the simulation study: survival function $\bF(y)=\Pr(Y>y)$, support, first-order parameter (tail index $\alpha$, with $\xi=1/\alpha$) and second-order parameter $\rho$ on the tail-function and quantile scales.}
+\setlength{\tabcolsep}{6pt}
+\caption{Data-generating processes of the simulation study: survival function $\bF(y)=\Pr(Y>y)$ in terms of $\xi$ and $\rho$, and membership of the log-PH$_2$ class.}
 \label{tab:dgp}
-\begin{tabular}{llllcccc}
+\begin{tabular}{lll}
 \toprule
-DGP & $\bF(y)$ & Support & PH$_2$ class & $\alpha$ & $\xi$ & $\rho$ & $\rho/\alpha$ \\
+DGP & $\bF(y)$ & PH$_2$ class \\
 \midrule
-PH$_2$-Erlang & $y^{-2}(1+\log y)$ & $y\ge1$ & Exp-Erlang, $\mu=2$, $\omega=0.5$ & 2 & 0.5 & $0$ & $0$ \\
-Loggamma & $\Gamma(1.5,\,2\log y)/\Gamma(1.5)$ & $y\ge1$ & no & 2 & 0.5 & $0$ & $0$ \\
-Burr & $(1+y^{0.5})^{-4}$ & $y\ge0$ & no & 2 & 0.5 & $-0.5$ & $-0.25$ \\
-Two-Pareto & $0.3\,y^{-2}+0.7\,y^{-2.5}$ & $y\ge1$ & Exp-Exp, $\theta=2$, $\tau=0.5$, $w=0.7$ & 2 & 0.5 & $-0.5$ & $-0.25$ \\
-GPD & $(1+0.5\,y)^{-2}$ & $y\ge0$ & no & 2 & 0.5 & $-1$ & $-0.5$ \\
-GPD, location 5 & $\{1+0.5\,(y-5)\}^{-2}$ & $y\ge5$ & no & 2 & 0.5 & $-1$ & $-0.5$ \\
-Fr\'echet & $1-\exp(-y^{-2})$ & $y>0$ & no & 2 & 0.5 & $-2$ & $-1$ \\
+PH$_2$-Erlang & $y^{-1/\xi}\{1+\omega\,\xi^{-1}\log y\}$, \ $y\ge1$ \quad ($\rho=0$) & yes (Exp-Erlang) \\
+Loggamma & $\Gamma(a,\,\xi^{-1}\log y)/\Gamma(a)$, \ $y\ge1$ \quad ($\rho=0$) & no \\
+Burr & $(1+y^{-\rho})^{1/(\xi\rho)}$, \ $y\ge0$ & no \\
+Two-Pareto & $(1-w)\,y^{-1/\xi}+w\,y^{-1/\xi+\rho}$, \ $y\ge1$ & yes (Exp-Exp) \\
+GPD & $(1+\xi y/\sigma)^{-1/\xi}$, \ $y\ge0$ \quad ($\rho=-1$) & no \\
+GPD with location $\nu$ & $\{1+\xi(y-\nu)/\sigma\}^{-1/\xi}$, \ $y\ge\nu$ \quad ($\rho=-1$) & no \\
+Fr\'echet & $1-\exp(-y^{-1/\xi})$, \ $y>0$ \quad ($\rho=-1/\xi$) & no \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\parbox{\linewidth}{\footnotesize $\Gamma(a,x)=\int_x^\infty t^{a-1}e^{-t}\,dt$ is the upper incomplete gamma function; the Loggamma tail behaves as $\bF(y)\sim(2\log y)^{0.5}y^{-2}/\Gamma(1.5)$, whose slowly varying factor gives $\rho=0$ as for the PH$_2$-Erlang tail. The PH$_2$-Erlang and Two-Pareto tails are \eqref{eq:tailEE} and \eqref{eq:tail2E} with $u_0=1$. For Burr, GPD and Fr\'echet, $\rho$ follows from the expansions $\bF(y)=y^{-2}\{1-4y^{-0.5}+O(y^{-1})\}$, $\bF(y)=4y^{-2}\{1-4y^{-1}+O(y^{-2})\}$ (location $0$; $\{1+6y^{-1}+O(y^{-2})\}$ for location $5$) and $\bF(y)=y^{-2}\{1-y^{-2}/2+O(y^{-4})\}$. The GPD with location 5 is used only for $n=10\,000$.}
+\parbox{\linewidth}{\footnotesize For the families whose second-order parameter is not free, its value is given in parentheses. $\Gamma(a,x)=\int_x^\infty t^{a-1}e^{-t}\,dt$ is the upper incomplete gamma function, so that $\log Y\sim\mathrm{Gamma}(a,\ \text{rate }1/\xi)$. The PH$_2$-Erlang and Two-Pareto tails are \eqref{eq:tailEE} with $\mu=1/\xi$ and \eqref{eq:tail2E} with $\theta=1/\xi$, $\tau=-\rho$, both with $u_0=1$. Simulation settings: $\xi=0.5$ for every DGP; $\omega=0.5$ (PH$_2$-Erlang), $a=1.5$ (Loggamma), $\rho=-0.5$ (Burr and Two-Pareto), $w=0.7$ (Two-Pareto), $\sigma=1$ and $\nu=5$ (GPD), which give the values of $\rho$ listed in Section~\ref{sec:design}. The GPD with location $\nu=5$ is used only for $n=10\,000$.}
 \end{table}
 
 \end{document}
