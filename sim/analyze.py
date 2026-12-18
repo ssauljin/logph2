@@ -118,7 +118,7 @@ def panel(plot, metric, ylabel, fname, ref=None, ylim=None):
 
 BLUE, ORANGE, AQUA, VIOLET = "#2a78d6", "#eb6834", "#1baf7a", "#6250d6"
 MAIN = {"Hill": (BLUE, "--", "s", "Hill"), "GPD": (ORANGE, "-.", "^", "GPD"),
-        "PH2-B only": (AQUA, "-", "o", "PH$_2$ Exp+Erlang ($\\rho=0$ sub-model)"),
+        "PH2-B only": (AQUA, "-", "o", "PH$_2$ Exp-Erlang ($\\rho=0$ sub-model)"),
         "PH2-AIC": (VIOLET, ":", "D", "PH$_2$ AIC-selected")}
 qlab = f"RMSE of log($\\hat Q$/Q),  Q = VaR$_{{{P:g}}}$"
 panel(MAIN, "rmse_xi", "RMSE of $\\hat\\xi = 1/\\hat\\alpha$", "fig_rmse_xi.png", ylim=(0, 0.6))
@@ -128,8 +128,8 @@ if SHIFT:
     SH = {"Hill": (BLUE, "--", "s", "Hill"),
           "Hill (shift)": (BLUE, ":", "x", "Hill, min-shift"),
           "GPD": (ORANGE, "-.", "^", "GPD (shift-invariant)"),
-          "PH2-B only": (AQUA, "-", "o", "PH$_2$ Exp+Erlang"),
-          "PH2-B only (shift)": (AQUA, ":", "x", "PH$_2$ Exp+Erlang, min-shift")}
+          "PH2-B only": (AQUA, "-", "o", "PH$_2$ Exp-Erlang"),
+          "PH2-B only (shift)": (AQUA, ":", "x", "PH$_2$ Exp-Erlang, min-shift")}
     panel(SH, "rmse_xi", "RMSE of $\\hat\\xi$", "fig_shift_rmse_xi.png", ylim=(0, 0.6))
     panel(SH, "rmse_lq", qlab, "fig_shift_rmse_q.png", ylim=(0, 1.5))
 
@@ -163,7 +163,7 @@ for sfx in [""] + (["_s"] if SHIFT else []):
         fam = fam.loc[order]
         fam.to_csv(out(f"ph2_share_rho0_{crit}{sfx}.csv"))
         print(f"\nShare of PH2{' (shift)' if sfx else ''} fits selecting rho = 0 "
-              f"(Exp+Erlang) by {crit}:")
+              f"(Exp-Erlang) by {crit}:")
         print(fam.round(2).to_string())
 
 # ---- does picking the 'wrong' sub-family hurt? (PH2-AIC, unshifted) -----------------------
